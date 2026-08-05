@@ -2,7 +2,7 @@
 
 ## Abstract
 
-The unadjusted Langevin algorithm (ULA) has stationary Wasserstein bias at most $6h\sqrt{\kappa\beta d}$ for a potential with strong convexity $\alpha$, smoothness $\beta$, and condition number $\kappa=\beta/\alpha$. Gaussian examples show that the step-size and dimension dependences are necessary, but their first-order bias is only $\sqrt{\operatorname{tr}H}/4$. They do not explain whether the remaining condition-number factor is real.
+The unadjusted Langevin algorithm (ULA) has stationary Wasserstein bias at most $6h\sqrt{\kappa\beta d}$ for a potential with strong convexity $\alpha$, smoothness $\beta$, and condition number $\kappa=\beta/\alpha$. Gaussian examples show that the step-size and dimension dependences are necessary, but their first-order bias is only $\sqrt{\mathrm{tr}\,H}/4$. They do not explain whether the remaining condition-number factor is real.
 
 We prove that it is. For every $d\geq 4$ and $\kappa\geq 8$, we construct an explicit $C^\infty$ potential whose best Hessian bounds are exactly $\alpha$ and $\beta$ and whose stationary bias satisfies
 
