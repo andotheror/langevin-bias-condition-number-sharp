@@ -30,7 +30,7 @@ In particular, $\mathcal B_d(\alpha,\beta)=\Theta(\sqrt{\kappa\beta d})$ with un
 
 $$\frac{\mathcal B_d(\alpha,\beta)}{\sup_{V\text{ quadratic}}\lim_{h\downarrow 0}W_2(\widehat\pi_h,\pi)/h} \geq \frac{\sqrt\kappa}{320\sqrt 5}.$$
 
-Nonlinear couplings are strictly harder than the Gaussian worst case; the extra $\sqrt\kappa$ factor is real and cannot be seen inside the quadratic subclass.
+Nonlinear couplings are strictly harder than the Gaussian worst case. The extra $\sqrt\kappa$ factor is real and cannot be seen inside the quadratic subclass.
 
 **Theorem (High-accuracy constant-step complexity).** Fix $d\geq 4$, $\kappa\geq 8$, $R>0$, and the initialization $\nu$ with $\sqrt\alpha\,W_2(\nu,\pi)=R$. Every constant-step ULA schedule $(h_n,k_n)$ attaining $\sqrt\alpha\,W_2(\nu P_{h_n}^{k_n},\pi)\leq\epsilon_n$ with $\epsilon_n\downarrow 0$ satisfies
 
