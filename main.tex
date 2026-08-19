@@ -42,33 +42,11 @@
 ]
 
 \begin{abstract}
-The unadjusted Langevin algorithm (ULA) has stationary Wasserstein bias at
-most $6h\sqrt{\kappa\beta d}$ for a potential with strong convexity $\alpha$,
-smoothness $\beta$, and condition number $\kappa=\beta/\alpha$. Gaussian
-examples show that the step-size and dimension dependences are necessary, but
-their first-order bias is only $\sqrt{\operatorname{tr}H}/4$. They do not
-explain whether the remaining condition-number factor is real.
+The unadjusted Langevin algorithm (ULA) has stationary Wasserstein bias at most $6h\sqrt{\kappa\beta d}$ for a potential with strong convexity $\alpha$, smoothness $\beta$, and condition number $\kappa=\beta/\alpha$. Gaussian examples show that the step-size and dimension dependences are necessary, but their first-order bias is only $\sqrt{\operatorname{tr}H}/4$. They do not explain whether the remaining condition-number factor is real.
 
-We prove that it is. For every $d\geq4$ and $\kappa\geq8$, we construct an
-explicit $C^\infty$ potential whose best Hessian bounds are exactly $\alpha$
-and $\beta$ and whose stationary bias satisfies
-\[
- \liminf_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h
- \geq c\sqrt{\kappa\beta d}.
-\]
-The mechanism is a bounded curvature coupling between one soft and one stiff
-coordinate. It converts an $O(h)$ perturbation of stiff-coordinate curvature
-into an $O(h\sqrt\kappa)$ soft-coordinate mean shift. Independent copies give
-the dimension factor. Thus the worst-case first-order bias is
-$\Theta(\sqrt{\kappa\beta d})$ under only strong convexity and gradient
-smoothness.
+We prove that it is. For every $d\geq4$ and $\kappa\geq8$, we construct an explicit $C^\infty$ potential whose best Hessian bounds are exactly $\alpha$ and $\beta$ and whose stationary bias satisfies \[ \liminf_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h \geq c\sqrt{\kappa\beta d}. \] The mechanism is a bounded curvature coupling between one soft and one stiff coordinate. It converts an $O(h)$ perturbation of stiff-coordinate curvature into an $O(h\sqrt\kappa)$ soft-coordinate mean shift. Independent copies give the dimension factor. Thus the worst-case first-order bias is $\Theta(\sqrt{\kappa\beta d})$ under only strong convexity and gradient smoothness.
 
-The same family gives a high-accuracy iteration lower bound. For one fixed,
-bounded scale-free initialization, every constant-step ULA sequence attaining error
-$\epsilon\downarrow0$ requires
-$\Omega(\kappa\sqrt d\,\epsilon^{-1}\log(1/\epsilon))$ iterations. This
-matches the corresponding upper guarantee, including its initialization
-logarithm.
+The same family gives a high-accuracy iteration lower bound. For one fixed, bounded scale-free initialization, every constant-step ULA sequence attaining error $\epsilon\downarrow0$ requires $\Omega(\kappa\sqrt d\,\epsilon^{-1}\log(1/\epsilon))$ iterations. This matches the corresponding upper guarantee, including its initialization logarithm.
 \end{abstract}
 
 \section{Introduction}
@@ -88,19 +66,9 @@ The unadjusted Langevin algorithm uses
  \end{aligned}
  \label{eq:ula}
 \end{equation}
-For $h\leq1/\beta$, its transition is contractive and has a unique invariant
-law $\widehat\pi_h$. The difference between $\widehat\pi_h$ and $\pi$ is the
-price of avoiding an accept-reject correction.
+For $h\leq1/\beta$, its transition is contractive and has a unique invariant law $\widehat\pi_h$. The difference between $\widehat\pi_h$ and $\pi$ is the price of avoiding an accept-reject correction.
 
-Nonasymptotic analyses first obtained Wasserstein guarantees with polynomial
-dependence on $d$, $h$, and $\kappa$ under~\eqref{eq:class}
-\citep{dalalyan2017theoretical,durmus2017nonasymptotic,durmus2019high,
-durmus2019convex}. Linear dependence on $h$ with improved dimension dependence
-was later proved under additional derivative or interaction assumptions
-\citep{li2022sqrt,durmus2024bias,chen2026delocalization,
-dalalyan2026average,yang2025nonasymptotic}. Most recently,
-\citet{pedrotti2026wasserstein} removed
-those extra assumptions and proved
+Nonasymptotic analyses first obtained Wasserstein guarantees with polynomial dependence on $d$, $h$, and $\kappa$ under~\eqref{eq:class} \citep{dalalyan2017theoretical,durmus2017nonasymptotic,durmus2019high, durmus2019convex}. Linear dependence on $h$ with improved dimension dependence was later proved under additional derivative or interaction assumptions \citep{li2022sqrt,durmus2024bias,chen2026delocalization, dalalyan2026average,yang2025nonasymptotic}. Most recently, \citet{pedrotti2026wasserstein} removed those extra assumptions and proved
 \begin{equation}
  \W(\widehat\pi_h,\pi)\leq6h\sqrt{\kappa\beta d}.
  \label{eq:upper}
@@ -114,50 +82,25 @@ This implies the scale-free mixing guarantee
 \end{equation}
 for $\sqrt\alpha\W(\Law(X_k),\pi)\leq\epsilon$.
 
-The known optimality evidence leaves a gap. If
-$V(x)=x^\top Hx/2$, direct calculation gives
+The known optimality evidence leaves a gap. If $V(x)=x^\top Hx/2$, direct calculation gives
 \begin{equation}
  \lim_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h
  =\frac14\sqrt{\operatorname{tr}H}.
  \label{eq:gaussian}
 \end{equation}
-This proves the $h\sqrt d$ dependence when $H=\beta\Id_d$, while anisotropic
-Gaussians separately prove that contraction can require $\kappa$ timescale.
-Equation~\eqref{eq:gaussian} does not produce the $\sqrt\kappa$ factor in the
-stationary bias. It is therefore possible that the bias and contraction
-obstructions cannot occur simultaneously.
+This proves the $h\sqrt d$ dependence when $H=\beta\Id_d$, while anisotropic Gaussians separately prove that contraction can require $\kappa$ timescale. Equation~\eqref{eq:gaussian} does not produce the $\sqrt\kappa$ factor in the stationary bias. It is therefore possible that the bias and contraction obstructions cannot occur simultaneously.
 
-We show that they do. Our main theorem identifies the worst-case first-order
-bias over the exact curvature class. The lower target is a product of
-two-dimensional nonlinear blocks, so dense high-dimensional interactions are
-not needed. Each block couples a coordinate of scale $1/\sqrt\alpha$ to a
-coordinate of scale $1/\sqrt\beta$. Euler discretization changes the
-stiff-coordinate curvature statistic by order $h\beta$. The coupling reads
-this change as a soft mean shift of order $h\sqrt{\kappa\beta}$. This mechanism
-is absent for every Gaussian target.
+We show that they do. Our main theorem identifies the worst-case first-order bias over the exact curvature class. The lower target is a product of two-dimensional nonlinear blocks, so dense high-dimensional interactions are not needed. Each block couples a coordinate of scale $1/\sqrt\alpha$ to a coordinate of scale $1/\sqrt\beta$. Euler discretization changes the stiff-coordinate curvature statistic by order $h\beta$. The coupling reads this change as a soft mean shift of order $h\sqrt{\kappa\beta}$. This mechanism is absent for every Gaussian target.
 
-Our second theorem makes the bias and contraction barriers simultaneous from a
-fixed initialization. We start at the target and translate an independent soft
-Gaussian coordinate. Its mean contracts by exactly $(1-\alpha h)^k$. By the
-time that translation is small, the nonlinear blocks are close to their biased
-ULA invariant laws. Any high-accuracy run must therefore use
-$\beta h=O(\epsilon/\sqrt d)$ and wait
-$\Omega((\alpha h)^{-1}\log(1/\epsilon))$ iterations. This matches
-\eqref{eq:upper-complexity}.
+Our second theorem makes the bias and contraction barriers simultaneous from a fixed initialization. We start at the target and translate an independent soft Gaussian coordinate. Its mean contracts by exactly $(1-\alpha h)^k$. By the time that translation is small, the nonlinear blocks are close to their biased ULA invariant laws. Any high-accuracy run must therefore use $\beta h=O(\epsilon/\sqrt d)$ and wait $\Omega((\alpha h)^{-1}\log(1/\epsilon))$ iterations. This matches \eqref{eq:upper-complexity}.
 
-Table~\ref{tab:comparison} separates the relevant guarantees. Bounds before
-2026 either have slower step-size dependence under~\eqref{eq:class}, or obtain
-linear dependence using stronger derivative or interaction conditions. The
-new upper bound is the first linear-in-$h$ result under the Hessian sandwich
-alone. The open point addressed here is not whether each factor can be
-necessary in isolation. It is whether one target can force the full product.
+Table~\ref{tab:comparison} separates the relevant guarantees. Bounds before 2026 either have slower step-size dependence under~\eqref{eq:class}, or obtain linear dependence using stronger derivative or interaction conditions. The new upper bound is the first linear-in-$h$ result under the Hessian sandwich alone. The open point addressed here is not whether each factor can be necessary in isolation. It is whether one target can force the full product.
 
 \begin{table*}[t]
 \centering
 \small
 \caption{Selected stationary $W_2$ bias results for ULA. Constants and lower
-order terms are suppressed. The last column records what was known about the
-joint $h,d,\kappa$ dependence before this work.}
+order terms are suppressed. The last column records what was known about the joint $h,d,\kappa$ dependence before this work.}
 \label{tab:comparison}
 \begin{tabular}{@{}L{0.17\textwidth}L{0.24\textwidth}L{0.26\textwidth}L{0.24\textwidth}@{}}
 \toprule
@@ -192,31 +135,14 @@ This work
 \end{table*}
 
 \paragraph{Relation to bias expansions.}
-Weak invariant-measure expansions for numerical SDE schemes are classical
-\citep{talay1990expansion,kopec2015weak}. In particular,
-\citet[Proposition~3.1]{chen2026delocalization} give the first-order observable
-formula used below and exhibit tensor products with $\sqrt d$ mean bias. We do
-not claim that calculus as new. Our contribution is the curvature-coupled
-target that amplifies its coefficient by $\sqrt\kappa$, the resulting minimax
-characterization, and the simultaneous iteration lower bound. Existing sharp
-examples for product-like models focus on dimension dependence
-\citep{durmus2024bias}. Average-coordinate smoothness can refine earlier
-square-root-in-$h$ bounds \citep{dalalyan2026average}. Our construction has
-average smoothness of order $\beta$, so its average and maximal condition
-numbers have the same order.
+Weak invariant-measure expansions for numerical SDE schemes are classical \citep{talay1990expansion,kopec2015weak}. In particular, \citet[Proposition~3.1]{chen2026delocalization} give the first-order observable formula used below and exhibit tensor products with $\sqrt d$ mean bias. We do not claim that calculus as new. Our contribution is the curvature-coupled target that amplifies its coefficient by $\sqrt\kappa$, the resulting minimax characterization, and the simultaneous iteration lower bound. Existing sharp examples for product-like models focus on dimension dependence \citep{durmus2024bias}. Average-coordinate smoothness can refine earlier square-root-in-$h$ bounds \citep{dalalyan2026average}. Our construction has average smoothness of order $\beta$, so its average and maximal condition numbers have the same order.
 
-Recent entropy arguments sharpen delocalization for low-dimensional marginals
-under sparse or weak interactions \citep{lacker2025hierarchical}. Related
-delocalization results now cover unadjusted HMC and underdamped Langevin
-\citep{chen2026hamiltonian}. These works impose interaction structure or study
-different integrators. They do not give a full-$W_2$ condition-number lower
-bound for ULA under the Hessian sandwich alone.
+Recent entropy arguments sharpen delocalization for low-dimensional marginals under sparse or weak interactions \citep{lacker2025hierarchical}. Related delocalization results now cover unadjusted HMC and underdamped Langevin \citep{chen2026hamiltonian}. These works impose interaction structure or study different integrators. They do not give a full-$W_2$ condition-number lower bound for ULA under the Hessian sandwich alone.
 
 \section{First-order bias geometry}
 \label{sec:geometry}
 
-We first isolate the analytic object that the construction enlarges. For the
-regularity class used below, the standard first invariant-density correction is
+We first isolate the analytic object that the construction enlarges. For the regularity class used below, the standard first invariant-density correction is
 \begin{equation}
  \begin{aligned}
  \frac{d\widehat\pi_h}{d\pi}
@@ -225,12 +151,9 @@ regularity class used below, the standard first invariant-density correction is
  \end{aligned}
  \label{eq:density-main}
 \end{equation}
-The remainder is in a weighted weak topology. It is enough for all linear
-observables and products considered here.
+The remainder is in a weighted weak topology. It is enough for all linear observables and products considered here.
 
-When~\eqref{eq:density-main} holds in a weighted $L^2$ topology, there is also
-a geometric reading. Let
-$L=\Delta-\nabla V\cdot\nabla$, and let $\psi$ be the centered solution of
+When~\eqref{eq:density-main} holds in a weighted $L^2$ topology, there is also a geometric reading. Let $L=\Delta-\nabla V\cdot\nabla$, and let $\psi$ be the centered solution of
 \begin{equation}
  -L\psi=q_V-\pi q_V.
  \label{eq:poisson-tangent}
@@ -241,22 +164,16 @@ The tangent-space description of $W_2$ gives
  =\|\nabla\psi\|_{L^2(\pi)}.
  \label{eq:wasserstein-tangent}
 \end{equation}
-This is the weighted negative-Sobolev norm of the first density correction.
-It follows from the standard metric derivative of an absolutely continuous
-curve in Wasserstein space \citep{ambrosio2008gradient}. We use it only for
-interpretation. For every smooth $g$, integration by parts gives
+This is the weighted negative-Sobolev norm of the first density correction. It follows from the standard metric derivative of an absolutely continuous curve in Wasserstein space \citep{ambrosio2008gradient}. We use it only for interpretation. For every smooth $g$, integration by parts gives
 \begin{equation}
  |\Cov_\pi(g,q_V)|
  \leq\|\nabla g\|_{L^2(\pi)}
  \lim_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h.
  \label{eq:dual-tangent}
 \end{equation}
-Choosing a linear $g$ recovers the elementary lower bound by the difference of
-means. Appendix~\ref{app:tangent} records the argument.
+Choosing a linear $g$ recovers the elementary lower bound by the difference of means. Appendix~\ref{app:tangent} records the argument.
 
-The following calculation identifies a broad curvature-transfer mechanism.
-It also explains why the trigonometric block in the next section is not
-isolated. Let
+The following calculation identifies a broad curvature-transfer mechanism. It also explains why the trigonometric block in the next section is not isolated. Let
 \begin{equation}
  \begin{aligned}
  U_c(s,y)&=\frac C2s^2+\frac m2y^2+c f(s)g(y),\\
@@ -264,14 +181,11 @@ isolated. Let
  \end{aligned}
  \label{eq:general-block}
 \end{equation}
-where $f,g$ are smooth with bounded derivatives. Let $P_c$ be the target in
-$(s,y)$ coordinates.
+where $f,g$ are smooth with bounded derivatives. Let $P_c$ be the target in $(s,y)$ coordinates.
 
 \begin{proposition}[Curvature transfer]
 \label{prop:transfer}
-Suppose~\eqref{eq:general-block} is strongly convex with Lipschitz gradient for
-$0<a\leq a_0$, and suppose $c\neq0$. Then its soft-coordinate first-order mean
-bias is
+Suppose~\eqref{eq:general-block} is strongly convex with Lipschitz gradient for $0<a\leq a_0$, and suppose $c\neq0$. Then its soft-coordinate first-order mean bias is
 \begin{align}
  &\lim_{h\downarrow0}
  \frac{\E_{\widehat\pi_h}X-\E_\pi X}{h}\notag\\
@@ -279,33 +193,19 @@ bias is
  S,a f''(S)g(Y)+f(S)g''(Y)\right).
  \label{eq:transfer}
 \end{align}
-If $\Cov_{P_c}(S,f(S)g''(Y))\neq0$, its magnitude is
-$\Theta(a^{-1/2})$ as $a\downarrow0$.
+If $\Cov_{P_c}(S,f(S)g''(Y))\neq0$, its magnitude is $\Theta(a^{-1/2})$ as $a\downarrow0$.
 \end{proposition}
 
 \begin{proof}
-The original-coordinate Laplacian is
-\[
- \Delta V_{a,c}=aC+m+c\{a f''(s)g(y)+f(s)g''(y)\}.
-\]
-Apply the linear-observable formula in Lemma~\ref{lem:weak} below and use
-$X=S/\sqrt a$. The law $P_c$ does not depend on $a$, so the second claim
-follows by taking $a\downarrow0$.
+The original-coordinate Laplacian is \[ \Delta V_{a,c}=aC+m+c\{a f''(s)g(y)+f(s)g''(y)\}. \] Apply the linear-observable formula in Lemma~\ref{lem:weak} below and use $X=S/\sqrt a$. The law $P_c$ does not depend on $a$, so the second claim follows by taking $a\downarrow0$.
 \end{proof}
 
-The condition in Proposition~\ref{prop:transfer} is stable under small smooth
-perturbations. At $c=0$, independence reduces its limiting covariance to
-$\E[Sf(S)]\E[g''(Y)]$. Thus the condition is easy to arrange without taking
-large interactions. The explicit choice $f=\sin$ and $g=\cos$ makes the two
-terms in~\eqref{eq:transfer} have the same sign and permits transparent global
-Hessian bounds.
+The condition in Proposition~\ref{prop:transfer} is stable under small smooth perturbations. At $c=0$, independence reduces its limiting covariance to $\E[Sf(S)]\E[g''(Y)]$. Thus the condition is easy to arrange without taking large interactions. The explicit choice $f=\sin$ and $g=\cos$ makes the two terms in~\eqref{eq:transfer} have the same sign and permits transparent global Hessian bounds.
 
 \section{Minimax first-order bias}
 \label{sec:minimax}
 
-Let $\cV_d(\alpha,\beta)$ be the $C^\infty$ potentials satisfying
-\eqref{eq:class} whose best global lower and upper Hessian constants are
-exactly $\alpha$ and $\beta$. Define
+Let $\cV_d(\alpha,\beta)$ be the $C^\infty$ potentials satisfying \eqref{eq:class} whose best global lower and upper Hessian constants are exactly $\alpha$ and $\beta$. Define
 \begin{equation}
  \cB_d(\alpha,\beta)=
  \sup_{V\in\cV_d(\alpha,\beta)}
@@ -315,23 +215,19 @@ exactly $\alpha$ and $\beta$. Define
 
 \begin{theorem}[Sharp first-order bias]
 \label{thm:minimax}
-Let $d\geq4$, $\kappa=\beta/\alpha\geq8$, and
-$r=\lfloor(d-2)/2\rfloor$. Then
+Let $d\geq4$, $\kappa=\beta/\alpha\geq8$, and $r=\lfloor(d-2)/2\rfloor$. Then
 \begin{equation}
  \frac1{1280}\sqrt{\kappa\beta r}
  \leq \cB_d(\alpha,\beta)
  \leq 6\sqrt{\kappa\beta d}.
  \label{eq:minimax}
 \end{equation}
-In particular, $\cB_d(\alpha,\beta)=
-\Theta(\sqrt{\kappa\beta d})$ with universal constants.
+In particular, $\cB_d(\alpha,\beta)= \Theta(\sqrt{\kappa\beta d})$ with universal constants.
 \end{theorem}
 
 \begin{corollary}[A nonlinear Gaussian separation]
 \label{cor:gaussian-gap}
-Let $\cQ_d(\alpha,\beta)$ be the quadratic potentials with exact best Hessian
-constants $\alpha$ and $\beta$. Under the conditions of
-Theorem~\ref{thm:minimax},
+Let $\cQ_d(\alpha,\beta)$ be the quadratic potentials with exact best Hessian constants $\alpha$ and $\beta$. Under the conditions of Theorem~\ref{thm:minimax},
 \begin{equation}
  \frac{\cB_d(\alpha,\beta)}{
  \sup_{V\in\cQ_d(\alpha,\beta)}
@@ -341,14 +237,9 @@ Theorem~\ref{thm:minimax},
 \end{equation}
 \end{corollary}
 
-Indeed, $r\geq d/5$ for $d\geq4$, while~\eqref{eq:gaussian} is at most
-$\sqrt{\beta d}/4$. The separation can therefore diverge even though both
-classes obey the same Hessian sandwich. Nonlinearity is not a lower-order
-technicality for worst-case ULA bias.
+Indeed, $r\geq d/5$ for $d\geq4$, while~\eqref{eq:gaussian} is at most $\sqrt{\beta d}/4$. The separation can therefore diverge even though both classes obey the same Hessian sandwich. Nonlinearity is not a lower-order technicality for worst-case ULA bias.
 
-The upper bound is~\eqref{eq:upper}. We develop an explicit target for the
-lower bound. It suffices first to set $\beta=1$ and $a=\alpha=1/\kappa$.
-Fix
+The upper bound is~\eqref{eq:upper}. We develop an explicit target for the lower bound. It suffices first to set $\beta=1$ and $a=\alpha=1/\kappa$. Fix
 \begin{equation}
  C=2,\qquad m=\frac12,\qquad c_0=\frac1{32}.
  \label{eq:constants}
@@ -364,13 +255,7 @@ For $s=\sqrt a\,x$, define the two-dimensional block
 
 \begin{lemma}[Curvature and covariance]
 \label{lem:block}
-For $0<a\leq1/8$, the block~\eqref{eq:block} satisfies
-\[
- a\Id_2\preceq\nabla^2V_a\preceq\Id_2.
-\]
-Let $P_c$ have density proportional to $e^{-U}$ in $(s,y)$ coordinates with
-the interaction coefficient in~\eqref{eq:block} replaced by $c$. If
-$F(s,y)=\sin(s)\cos(y)$, then
+For $0<a\leq1/8$, the block~\eqref{eq:block} satisfies \[ a\Id_2\preceq\nabla^2V_a\preceq\Id_2. \] Let $P_c$ have density proportional to $e^{-U}$ in $(s,y)$ coordinates with the interaction coefficient in~\eqref{eq:block} replaced by $c$. If $F(s,y)=\sin(s)\cos(y)$, then
 \begin{equation}
  \Cov_{P_{c_0}}(S,F(S,Y))>\frac1{10}.
  \label{eq:cov-lower}
@@ -385,23 +270,20 @@ Both claims have short proofs. The Hessian is
  \end{pmatrix}.
  \label{eq:hessian}
 \end{equation}
-Schur complements give the stated bounds. For the covariance, under $P_0$ the
-coordinates are independent Gaussians and
+Schur complements give the stated bounds. For the covariance, under $P_0$ the coordinates are independent Gaussians and
 \begin{equation}
  \Cov_{P_0}(S,F)=\frac1C
  \exp\!\left(-\frac1{2C}-\frac1{2m}\right)
  =\frac12e^{-5/4}.
  \label{eq:cov-zero}
 \end{equation}
-The density ratio $dP_{c_0}/dP_0$ is uniformly close enough to one to retain a
-lower bound above $0.1$. Appendix~\ref{app:block} gives the constants.
+The density ratio $dP_{c_0}/dP_0$ is uniformly close enough to one to retain a lower bound above $0.1$. Appendix~\ref{app:block} gives the constants.
 
 We use the following standard specialization of the invariant weak expansion.
 
 \begin{lemma}[Linear-observable bias]
 \label{lem:weak}
-Suppose $V$ is strongly convex, has globally Lipschitz gradient, and is smooth
-with polynomially growing derivatives. For a coordinate map $g(z)=z_j$,
+Suppose $V$ is strongly convex, has globally Lipschitz gradient, and is smooth with polynomially growing derivatives. For a coordinate map $g(z)=z_j$,
 \begin{equation}
  \lim_{h\downarrow0}
  \frac{\widehat\pi_hg-\pi g}{h}
@@ -411,18 +293,14 @@ with polynomially growing derivatives. For a coordinate map $g(z)=z_j$,
 These hypotheses hold for~\eqref{eq:block} and its products.
 \end{lemma}
 
-Lemma~\ref{lem:weak} follows directly from the invariant-measure expansion of
-\citet{talay1990expansion} or the equivalent observable formula of
-\citet[Proposition~3.1]{chen2026delocalization}. Appendix~\ref{app:weak}
-checks the interchange conditions for our target.
+Lemma~\ref{lem:weak} follows directly from the invariant-measure expansion of \citet{talay1990expansion} or the equivalent observable formula of \citet[Proposition~3.1]{chen2026delocalization}. Appendix~\ref{app:weak} checks the interchange conditions for our target.
 
 The original-coordinate Laplacian of one block is
 \begin{equation}
  \Delta V_a=m+aC-c_0(1+a)\sin(s)\cos(y).
  \label{eq:laplacian}
 \end{equation}
-The target law in $(s,y)$ coordinates is $P_{c_0}$ and does not depend on $a$.
-Combining Lemmas~\ref{lem:block} and~\ref{lem:weak} gives
+The target law in $(s,y)$ coordinates is $P_{c_0}$ and does not depend on $a$. Combining Lemmas~\ref{lem:block} and~\ref{lem:weak} gives
 \begin{align}
  \lim_{h\downarrow0}
  \frac{\E_{\widehat\pi_h}X-\E_\pi X}{h}
@@ -431,61 +309,38 @@ Combining Lemmas~\ref{lem:block} and~\ref{lem:weak} gives
  &>\frac1{1280\sqrt a}.
  \label{eq:one-block}
 \end{align}
-Thus a bounded change in stiff-coordinate curvature creates a diverging soft
-mean coefficient as $a\downarrow0$.
+Thus a bounded change in stiff-coordinate curvature creates a diverging soft mean coefficient as $a\downarrow0$.
 
-To finish the construction, let $\ell=d-2r-2\in\{0,1\}$ and write
-$z=((x_i,y_i)_{i=1}^r,u,v,w_1,\ldots,w_\ell)$. Define
+To finish the construction, let $\ell=d-2r-2\in\{0,1\}$ and write $z=((x_i,y_i)_{i=1}^r,u,v,w_1,\ldots,w_\ell)$. Define
 \begin{equation}
  \Phi_{a,d}(z)=\sum_{i=1}^r V_a(x_i,y_i)
  +\frac a2u^2+\frac12v^2+\frac12\sum_{j=1}^{\ell}w_j^2.
  \label{eq:full-target}
 \end{equation}
-The $u$ and $v$ coordinates are soft and stiff Gaussian anchors.
-Lemma~\ref{lem:block} and these anchors show that the best Hessian constants of
-$\Phi_{a,d}$ are exactly $a$ and $1$. The $r$ soft block means occupy
-orthogonal coordinates, so~\eqref{eq:one-block} and the elementary inequality
-$\W(\mu,\nu)\geq\|\E_\mu Z-\E_\nu Z\|$ imply
+The $u$ and $v$ coordinates are soft and stiff Gaussian anchors. Lemma~\ref{lem:block} and these anchors show that the best Hessian constants of $\Phi_{a,d}$ are exactly $a$ and $1$. The $r$ soft block means occupy orthogonal coordinates, so~\eqref{eq:one-block} and the elementary inequality $\W(\mu,\nu)\geq\|\E_\mu Z-\E_\nu Z\|$ imply
 \begin{equation}
  \liminf_{h\downarrow0}
  \frac{\W(\widehat\pi_h,\pi)}h
  \geq\frac{\sqrt r}{1280\sqrt a}.
  \label{eq:tensor}
 \end{equation}
-For general $\beta$, use
-$\Phi_{\alpha,\beta,d}(z)=\Phi_{a,d}(\sqrt\beta z)$. Under this change of
-variables, a ULA step $h$ becomes a base step $\beta h$ and Wasserstein
-distance is divided by $\sqrt\beta$. Therefore~\eqref{eq:tensor} is multiplied
-by $\sqrt\beta$, proving Theorem~\ref{thm:minimax}.
+For general $\beta$, use $\Phi_{\alpha,\beta,d}(z)=\Phi_{a,d}(\sqrt\beta z)$. Under this change of variables, a ULA step $h$ becomes a base step $\beta h$ and Wasserstein distance is divided by $\sqrt\beta$. Therefore~\eqref{eq:tensor} is multiplied by $\sqrt\beta$, proving Theorem~\ref{thm:minimax}.
 
 \section{A matching iteration lower bound}
 \label{sec:mixing}
 
-Theorem~\ref{thm:minimax} concerns the invariant law. A mixing lower bound must
-rule out stopping before that bias develops. The product construction lets a
-slow transient force enough runtime for the nonlinear bias to emerge.
+Theorem~\ref{thm:minimax} concerns the invariant law. A mixing lower bound must rule out stopping before that bias develops. The product construction lets a slow transient force enough runtime for the nonlinear bias to emerge.
 
-Let $P_h$ denote the ULA kernel for the target
-$\Phi_{\alpha,\beta,d}$ above. For every $0<h\leq1/\beta$, let
-$\widehat\pi_h$ be its invariant law. Fix $R>0$. Define the fixed distribution
-$\nu$ by translating the target $\pi$ by $R/\sqrt\alpha$ only in its
-curvature-$\alpha$ Gaussian anchor. Translation coupling and the mean lower
-bound give
+Let $P_h$ denote the ULA kernel for the target $\Phi_{\alpha,\beta,d}$ above. For every $0<h\leq1/\beta$, let $\widehat\pi_h$ be its invariant law. Fix $R>0$. Define the fixed distribution $\nu$ by translating the target $\pi$ by $R/\sqrt\alpha$ only in its curvature-$\alpha$ Gaussian anchor. Translation coupling and the mean lower bound give
 \begin{equation}
  \sqrt\alpha\,\W(\nu,\pi)=R.
  \label{eq:init}
 \end{equation}
-Moreover, \eqref{eq:upper} and the triangle inequality give
-\[
- \left|\sqrt\alpha\,\W(\nu,\widehat\pi_h)-R\right|
- \leq6\beta h\sqrt d,
-\]
-so the initialization quantity in \eqref{eq:upper-complexity} tends to $R$.
+Moreover, \eqref{eq:upper} and the triangle inequality give \[ \left|\sqrt\alpha\,\W(\nu,\widehat\pi_h)-R\right| \leq6\beta h\sqrt d, \] so the initialization quantity in \eqref{eq:upper-complexity} tends to $R$.
 
 \begin{theorem}[High-accuracy constant-step complexity]
 \label{thm:mixing}
-Fix $d\geq4$, $\kappa\geq8$, $R>0$, and the target above. Let
-$\epsilon_n\downarrow0$, $0<h_n\leq1/\beta$, and $k_n\in\mathbb N$ satisfy
+Fix $d\geq4$, $\kappa\geq8$, $R>0$, and the target above. Let $\epsilon_n\downarrow0$, $0<h_n\leq1/\beta$, and $k_n\in\mathbb N$ satisfy
 \begin{equation}
  \sqrt\alpha\,
  \W(\nu P_{h_n}^{k_n},\pi)\leq\epsilon_n.
@@ -498,9 +353,7 @@ For $r=\lfloor(d-2)/2\rfloor$,
  {\kappa\sqrt r\log(R/\epsilon_n)}\geq\frac1{10240}.
  \label{eq:complexity-lower}
 \end{equation}
-Hence the worst-case high-accuracy complexity is
-$\Omega(\kappa\sqrt d\,\epsilon^{-1}\log(1/\epsilon))$ from the fixed
-initialization $\nu$ with $\sqrt\alpha\W(\nu,\pi)=R$.
+Hence the worst-case high-accuracy complexity is $\Omega(\kappa\sqrt d\,\epsilon^{-1}\log(1/\epsilon))$ from the fixed initialization $\nu$ with $\sqrt\alpha\W(\nu,\pi)=R$.
 \end{theorem}
 
 \begin{proof}
@@ -509,13 +362,7 @@ Write $t_n=\beta h_n$. Projection onto the translated Gaussian anchor gives
  R(1-t_n/\kappa)^{k_n}\leq\epsilon_n.
  \label{eq:anchor-necessary}
 \end{equation}
-Accuracy forces $t_n\to0$. Otherwise, along a subsequence
-$t_n\to t_\star>0$, and \eqref{eq:anchor-necessary} forces $k_n\to\infty$.
-Contractivity then places every nonlinear block arbitrarily close to its ULA
-invariant law. Continuity of that invariant law would make the target invariant
-under the positive Euler step $t_\star$. This is impossible. For a
-$p$-dimensional target, integration by parts gives
-$\E_\pi[X^\top\nabla V(X)]=p$, while ULA stationarity gives
+Accuracy forces $t_n\to0$. Otherwise, along a subsequence $t_n\to t_\star>0$, and \eqref{eq:anchor-necessary} forces $k_n\to\infty$. Contractivity then places every nonlinear block arbitrarily close to its ULA invariant law. Continuity of that invariant law would make the target invariant under the positive Euler step $t_\star$. This is impossible. For a $p$-dimensional target, integration by parts gives $\E_\pi[X^\top\nabla V(X)]=p$, while ULA stationarity gives
 \begin{equation}
  \E_{\widehat\pi_h}[X^\top\nabla V(X)]
  =p+\frac h2\E_{\widehat\pi_h}\|\nabla V(X)\|^2.
@@ -523,11 +370,7 @@ $\E_\pi[X^\top\nabla V(X)]=p$, while ULA stationarity gives
 \end{equation}
 Appendix~\ref{app:mixing} supplies the continuity argument.
 
-Let $\rho_{n,k}$ be the joint law of the $r$ nonlinear blocks after $k$ steps
-from their target law, and let $\widehat\pi_{h_n}^{\rm blk}$ be their joint
-invariant law. Set
-$D_n=\sqrt\alpha\,\W(\rho_{n,k_n},\widehat\pi_{h_n}^{\rm blk})$.
-By \eqref{eq:upper}, product coupling, and contraction,
+Let $\rho_{n,k}$ be the joint law of the $r$ nonlinear blocks after $k$ steps from their target law, and let $\widehat\pi_{h_n}^{\rm blk}$ be their joint invariant law. Set $D_n=\sqrt\alpha\,\W(\rho_{n,k_n},\widehat\pi_{h_n}^{\rm blk})$. By \eqref{eq:upper}, product coupling, and contraction,
 \begin{equation}
  \begin{aligned}
  D_n&\leq6\sqrt{2r}\,t_n(1-t_n/\kappa)^{k_n}\\
@@ -535,79 +378,33 @@ By \eqref{eq:upper}, product coupling, and contraction,
  \end{aligned}
  \label{eq:block-burnin}
 \end{equation}
-Since $t_n\to0$, equation~\eqref{eq:one-block} says that the scaled norm of the
-stationary block mean difference is eventually at least
-$t_n\sqrt r/2560$. The mean lower bound, \eqref{eq:block-burnin}, and
-$\epsilon_n\to0$ therefore imply, eventually,
+Since $t_n\to0$, equation~\eqref{eq:one-block} says that the scaled norm of the stationary block mean difference is eventually at least $t_n\sqrt r/2560$. The mean lower bound, \eqref{eq:block-burnin}, and $\epsilon_n\to0$ therefore imply, eventually,
 \begin{equation}
  \sqrt\alpha\,
  \W(\nu P_{h_n}^{k_n},\pi)
  \geq\frac{t_n\sqrt r}{5120}.
  \label{eq:step-necessary}
 \end{equation}
-Thus $t_n\leq5120\epsilon_n/\sqrt r$.
-Because $t_n/\kappa\leq1/8$ and
-$-\log(1-u)\leq2u$ for $0\leq u\leq1/2$,
-\[
- k_n\geq\frac{\kappa}{2t_n}\log\frac R{\epsilon_n}
- \geq\frac{\kappa\sqrt r}{10240\epsilon_n}
- \log\frac R{\epsilon_n}.
-\]
-This proves~\eqref{eq:complexity-lower}.
+Thus $t_n\leq5120\epsilon_n/\sqrt r$. Because $t_n/\kappa\leq1/8$ and $-\log(1-u)\leq2u$ for $0\leq u\leq1/2$, \[ k_n\geq\frac{\kappa}{2t_n}\log\frac R{\epsilon_n} \geq\frac{\kappa\sqrt r}{10240\epsilon_n} \log\frac R{\epsilon_n}. \] This proves~\eqref{eq:complexity-lower}.
 \end{proof}
 
-The initialization quantity in~\eqref{eq:init} asymptotically equals the one in
-the upper bound~\eqref{eq:upper-complexity}. Theorem~\ref{thm:mixing} therefore
-matches its dependence on $\kappa$, $d$, $\epsilon$, and initialization. Both
-the target and initialization are fixed for each $(\kappa,d,R)$.
+The initialization quantity in~\eqref{eq:init} asymptotically equals the one in the upper bound~\eqref{eq:upper-complexity}. Theorem~\ref{thm:mixing} therefore matches its dependence on $\kappa$, $d$, $\epsilon$, and initialization. Both the target and initialization are fixed for each $(\kappa,d,R)$.
 
-The nonlinear blocks and the slow Gaussian anchor belong to one product target.
-The stationary obstruction and the transient obstruction are present at the
-same iteration, rather than being drawn from different hard instances.
+The nonlinear blocks and the slow Gaussian anchor belong to one product target. The stationary obstruction and the transient obstruction are present at the same iteration, rather than being drawn from different hard instances.
 
 \section{Discussion}
 \label{sec:discussion}
 
-Gaussian calculations can certify sharp discretization dependence while
-missing the geometry that makes conditioning costly. Here the missing geometry
-is curvature modulation across scales. The stiff coordinate contributes an
-order-one oscillation to $\Delta V$, while the correlated soft coordinate has
-scale $1/\sqrt\alpha$. Their covariance is therefore of order
-$1/\sqrt\alpha$, even though the Hessian remains between $\alpha\Id$ and
-$\beta\Id$. This explains the $\sqrt\kappa$ stationary-bias penalty in a way
-that separate Gaussian bias and contraction examples cannot.
+Gaussian calculations can certify sharp discretization dependence while missing the geometry that makes conditioning costly. Here the missing geometry is curvature modulation across scales. The stiff coordinate contributes an order-one oscillation to $\Delta V$, while the correlated soft coordinate has scale $1/\sqrt\alpha$. Their covariance is therefore of order $1/\sqrt\alpha$, even though the Hessian remains between $\alpha\Id$ and $\beta\Id$. This explains the $\sqrt\kappa$ stationary-bias penalty in a way that separate Gaussian bias and contraction examples cannot.
 
-The Wasserstein tangent~\eqref{eq:wasserstein-tangent} gives another view. A
-small density error can have a large transport cost when the Poisson inverse
-$(-L)^{-1}$ places it along a soft mode. In our block, the density correction
-contains the stiff curvature statistic $\sin(S)\cos(Y)$. Its projection onto
-the soft coordinate is bounded away from zero, and transporting that component
-costs the soft length scale. The factor $\sqrt\kappa$ is a cross-scale
-alignment effect, not simply a large trace or a slow spectral gap.
+The Wasserstein tangent~\eqref{eq:wasserstein-tangent} gives another view. A small density error can have a large transport cost when the Poisson inverse $(-L)^{-1}$ places it along a soft mode. In our block, the density correction contains the stiff curvature statistic $\sin(S)\cos(Y)$. Its projection onto the soft coordinate is bounded away from zero, and transporting that component costs the soft length scale. The factor $\sqrt\kappa$ is a cross-scale alignment effect, not simply a large trace or a slow spectral gap.
 
-The construction is local in interaction structure. Every nonlinear coordinate
-has degree one in the block graph, and the high-dimensional target is a product
-across blocks. Dense dependence, a growing third derivative, and rough
-potentials are unnecessary. All derivatives of order at least two are bounded
-after fixing $(\alpha,\beta)$. This distinguishes the result from examples
-where poor conditioning is encoded through a singular interaction graph.
+The construction is local in interaction structure. Every nonlinear coordinate has degree one in the block graph, and the high-dimensional target is a product across blocks. Dense dependence, a growing third derivative, and rough potentials are unnecessary. All derivatives of order at least two are bounded after fixing $(\alpha,\beta)$. This distinguishes the result from examples where poor conditioning is encoded through a singular interaction graph.
 
-The result is deliberately worst-case. Additional separability, preconditioning,
-or derivative structure can improve ULA guarantees
-\citep{li2022sqrt,durmus2024bias,chen2026delocalization,
-dalalyan2026average,yang2025nonasymptotic}. Metropolis adjustment removes
-stationary bias at the cost of accept-reject dynamics. Its minimax mixing lower
-bounds use conductance and spectral-gap obstructions rather than stationary
-bias \citep{wu2022minimax}. Our theorem instead locates the exact barrier for
-constant-step ULA under only the classical Hessian sandwich. The minimax result
-is first-order in the step for fixed $(\kappa,d)$. The mixing theorem strengthens
-this by covering every constant-step sequence in the high-accuracy limit. It
-does not address decreasing-step schedules or oracle lower bounds for arbitrary
-sampling algorithms.
+The result is deliberately worst-case. Additional separability, preconditioning, or derivative structure can improve ULA guarantees \citep{li2022sqrt,durmus2024bias,chen2026delocalization, dalalyan2026average,yang2025nonasymptotic}. Metropolis adjustment removes stationary bias at the cost of accept-reject dynamics. Its minimax mixing lower bounds use conductance and spectral-gap obstructions rather than stationary bias \citep{wu2022minimax}. Our theorem instead locates the exact barrier for constant-step ULA under only the classical Hessian sandwich. The minimax result is first-order in the step for fixed $(\kappa,d)$. The mixing theorem strengthens this by covering every constant-step sequence in the high-accuracy limit. It does not address decreasing-step schedules or oracle lower bounds for arbitrary sampling algorithms.
 
 \begingroup
-\small
-\setlength{\bibsep}{2pt}
+\small \setlength{\bibsep}{2pt}
 \bibliography{references}
 \endgroup
 
@@ -620,33 +417,17 @@ sampling algorithms.
 \section{Weak invariant-measure expansion}
 \label{app:weak}
 
-We verify Lemma~\ref{lem:weak} for the potentials used in the paper. The
-observable formula of \citet[Proposition~3.1]{chen2026delocalization}, written
-for a centered smooth observable $g$, is
+We verify Lemma~\ref{lem:weak} for the potentials used in the paper. The observable formula of \citet[Proposition~3.1]{chen2026delocalization}, written for a centered smooth observable $g$, is
 \begin{equation}
  \pi g-\widehat\pi_hg
  =-\frac h4\pi\{\Delta g+g\Delta\log\pi\}+o(h).
  \label{eq:chen-formula}
 \end{equation}
-For $g(z)=z_j-\pi z_j$, $\Delta g=0$ and
-$\Delta\log\pi=-\Delta V$. Therefore~\eqref{eq:chen-formula} becomes
-\[
- \widehat\pi_hg-\pi g
- =-\frac h4\Cov_\pi(g,\Delta V)+o(h),
-\]
-which is~\eqref{eq:weak}.
+For $g(z)=z_j-\pi z_j$, $\Delta g=0$ and $\Delta\log\pi=-\Delta V$. Therefore~\eqref{eq:chen-formula} becomes \[ \widehat\pi_hg-\pi g =-\frac h4\Cov_\pi(g,\Delta V)+o(h), \] which is~\eqref{eq:weak}.
 
-For completeness, we check why the regularity requirements behind
-\eqref{eq:chen-formula} hold here. Each constructed potential is strongly
-convex with globally Lipschitz gradient. All derivatives of order at least two
-are bounded, and the potential and gradient have at most quadratic and linear
-growth. The target has Gaussian tails. Standard polynomial Lyapunov recursions
-for the contractive ULA chain give moments of every fixed order uniformly for
-all sufficiently small $h$.
+For completeness, we check why the regularity requirements behind \eqref{eq:chen-formula} hold here. Each constructed potential is strongly convex with globally Lipschitz gradient. All derivatives of order at least two are bounded, and the potential and gradient have at most quadratic and linear growth. The target has Gaussian tails. Standard polynomial Lyapunov recursions for the contractive ULA chain give moments of every fixed order uniformly for all sufficiently small $h$.
 
-Let $L=\Delta-\nabla V\cdot\nabla$ and let $Lu=g$. Standard elliptic Poisson
-regularity for a smooth strongly convex diffusion gives a smooth solution whose
-derivatives have polynomial growth. Expanding the one-step operator yields
+Let $L=\Delta-\nabla V\cdot\nabla$ and let $Lu=g$. Standard elliptic Poisson regularity for a smooth strongly convex diffusion gives a smooth solution whose derivatives have polynomial growth. Expanding the one-step operator yields
 \begin{equation}
  \frac{P_hu-u}{h}
  =Lu+hAu+O\!\left(h^2(1+\|z\|^q)\right),
@@ -658,25 +439,18 @@ for a finite $q$, where
  -\nabla V\cdot\nabla\Delta u+\frac12\Delta^2u.
  \label{eq:A-operator}
 \end{equation}
-Set $L_h=(P_h-\Id)/h$ and
-$R_h=(L_hu-Lu)/h$. Equation~\eqref{eq:one-step-expansion} gives
-$R_h=Au+O(h(1+\|z\|^q))$. The uniform moment bounds first imply
+Set $L_h=(P_h-\Id)/h$ and $R_h=(L_hu-Lu)/h$. Equation~\eqref{eq:one-step-expansion} gives $R_h=Au+O(h(1+\|z\|^q))$. The uniform moment bounds first imply
 \begin{equation}
  \int R_h\,d\pi\longrightarrow\int Au\,d\pi.
  \label{eq:first-interchange}
 \end{equation}
-The classical $O(\sqrt h)$ stationary Wasserstein bound, polynomial local
-Lipschitz bounds for $Au$, and the same uniform moments also give
+The classical $O(\sqrt h)$ stationary Wasserstein bound, polynomial local Lipschitz bounds for $Au$, and the same uniform moments also give
 \begin{equation}
  \int R_h\,d(\pi-\widehat\pi_h)
  =\int Au\,d(\pi-\widehat\pi_h)+o(1)\longrightarrow0.
  \label{eq:second-interchange}
 \end{equation}
-Equations~\eqref{eq:first-interchange} and~\eqref{eq:second-interchange},
-together with smoothness of $u$ and $g$, are precisely the three conditions in
-\citet[Appendix~D]{chen2026delocalization}. Classical Talay--Tubaro theory
-gives the same conclusion. Thus the formula applies to every block, finite
-product, and Gaussian anchor used here.
+Equations~\eqref{eq:first-interchange} and~\eqref{eq:second-interchange}, together with smoothness of $u$ and $g$, are precisely the three conditions in \citet[Appendix~D]{chen2026delocalization}. Classical Talay--Tubaro theory gives the same conclusion. Thus the formula applies to every block, finite product, and Gaussian anchor used here.
 
 The equivalent first density correction is
 \begin{equation}
@@ -686,26 +460,12 @@ The equivalent first density correction is
  q_V=\frac14\|\nabla V\|^2-\frac12\Delta V,
  \label{eq:density-correction}
 \end{equation}
-in the corresponding weighted weak topology. Direct substitution gives
-$Lq_V=-A^*e^{-V}/e^{-V}$, which also verifies the sign and the factor in
-Lemma~\ref{lem:weak}.
+in the corresponding weighted weak topology. Direct substitution gives $Lq_V=-A^*e^{-V}/e^{-V}$, which also verifies the sign and the factor in Lemma~\ref{lem:weak}.
 
 \section{Wasserstein tangent calculation}
 \label{app:tangent}
 
-Assume the expansion in~\eqref{eq:density-main} holds in weighted $L^2(\pi)$.
-Set $r_V=q_V-\pi q_V$. Its first-order density curve has derivative
-$r_V\pi$. A velocity field $v$ for this
-curve must solve the continuity equation
-\[
- -\nabla\cdot(\pi v)=r_V\pi.
-\]
-The minimum-$L^2(\pi)$ solution is a gradient $v=\nabla\psi$. Since
-$\nabla\cdot(\pi\nabla\psi)=\pi L\psi$, its potential solves
-\eqref{eq:poisson-tangent}. The metric-derivative theorem for $W_2$ then gives
-\eqref{eq:wasserstein-tangent}. Strong convexity supplies a Poincare
-inequality, so the centered Poisson solution is unique in the weighted Sobolev
-space.
+Assume the expansion in~\eqref{eq:density-main} holds in weighted $L^2(\pi)$. Set $r_V=q_V-\pi q_V$. Its first-order density curve has derivative $r_V\pi$. A velocity field $v$ for this curve must solve the continuity equation \[ -\nabla\cdot(\pi v)=r_V\pi. \] The minimum-$L^2(\pi)$ solution is a gradient $v=\nabla\psi$. Since $\nabla\cdot(\pi\nabla\psi)=\pi L\psi$, its potential solves \eqref{eq:poisson-tangent}. The metric-derivative theorem for $W_2$ then gives \eqref{eq:wasserstein-tangent}. Strong convexity supplies a Poincare inequality, so the centered Poisson solution is unique in the weighted Sobolev space.
 
 For any smooth $g$ of polynomial growth,
 \begin{align*}
@@ -714,59 +474,22 @@ For any smooth $g$ of polynomial growth,
  =\int\langle\nabla g,\nabla\psi\rangle d\pi\\
  &\leq\|\nabla g\|_{L^2(\pi)}\|\nabla\psi\|_{L^2(\pi)}.
 \end{align*}
-This proves~\eqref{eq:dual-tangent}. For $g(z)=z_j$, the left side equals
-$-\Cov_\pi(z_j,\Delta V)/4$. This follows either from
-Lemma~\ref{lem:weak} or by integrating the $\|\nabla V\|^2$ term in $q_V$ by
-parts.
+This proves~\eqref{eq:dual-tangent}. For $g(z)=z_j$, the left side equals $-\Cov_\pi(z_j,\Delta V)/4$. This follows either from Lemma~\ref{lem:weak} or by integrating the $\|\nabla V\|^2$ term in $q_V$ by parts.
 
 \section{Block calculations}
 \label{app:block}
 
 \subsection{Hessian sandwich}
 
-Write $q=\sin s\cos y$. To prove
-$\nabla^2V_a-a\Id_2\succeq0$, note that its diagonal entries are at least
-\[
- a(C-c_0-1)=a(1-c_0),
- \qquad m-c_0-a\geq\frac{11}{32}.
-\]
-The squared off-diagonal entry is at most $c_0^2a$. Its determinant is
-therefore at least
-\[
- a\left((1-c_0)\frac{11}{32}-c_0^2\right)>0.
-\]
-Both diagonal entries are positive, proving the lower bound.
+Write $q=\sin s\cos y$. To prove $\nabla^2V_a-a\Id_2\succeq0$, note that its diagonal entries are at least \[ a(C-c_0-1)=a(1-c_0), \qquad m-c_0-a\geq\frac{11}{32}. \] The squared off-diagonal entry is at most $c_0^2a$. Its determinant is therefore at least \[ a\left((1-c_0)\frac{11}{32}-c_0^2\right)>0. \] Both diagonal entries are positive, proving the lower bound.
 
-For the upper bound, the diagonal entries of
-$\Id_2-\nabla^2V_a$ are at least
-\[
- 1-a(C+c_0)\geq\frac{191}{256},
- \qquad 1-m-c_0=\frac{15}{32}.
-\]
-Its determinant is at least
-\[
- \frac{191}{256}\frac{15}{32}-c_0^2a>0.
-\]
-This proves the upper bound. The soft and stiff Gaussian anchors attain
-curvatures $a$ and $1$, so the best global constants for $\Phi_{a,d}$ are
-exactly those values.
+For the upper bound, the diagonal entries of $\Id_2-\nabla^2V_a$ are at least \[ 1-a(C+c_0)\geq\frac{191}{256}, \qquad 1-m-c_0=\frac{15}{32}. \] Its determinant is at least \[ \frac{191}{256}\frac{15}{32}-c_0^2a>0. \] This proves the upper bound. The soft and stiff Gaussian anchors attain curvatures $a$ and $1$, so the best global constants for $\Phi_{a,d}$ are exactly those values.
 
 \subsection{Covariance constant}
 
-Under $P_0$, $S\sim N(0,1/C)$ and $Y\sim N(0,1/m)$ independently. Gaussian
-characteristic functions give
-\[
- \E[S\sin S]=\frac1C e^{-1/(2C)},
- \qquad \E[\cos Y]=e^{-1/(2m)},
-\]
-which proves~\eqref{eq:cov-zero}. Also $\E S=\E F=0$ and
-$\E|S|=1/\sqrt\pi$ for $C=2$.
+Under $P_0$, $S\sim N(0,1/C)$ and $Y\sim N(0,1/m)$ independently. Gaussian characteristic functions give \[ \E[S\sin S]=\frac1C e^{-1/(2C)}, \qquad \E[\cos Y]=e^{-1/(2m)}, \] which proves~\eqref{eq:cov-zero}. Also $\E S=\E F=0$ and $\E|S|=1/\sqrt\pi$ for $C=2$.
 
-Let $R_c=dP_c/dP_0$. Since $|F|\leq1$,
-\[
- e^{-2c}\leq R_c\leq e^{2c}.
-\]
-For $\delta=e^{2c}-1$ and every integrable $G$,
+Let $R_c=dP_c/dP_0$. Since $|F|\leq1$, \[ e^{-2c}\leq R_c\leq e^{2c}. \] For $\delta=e^{2c}-1$ and every integrable $G$,
 \begin{equation}
  |\E_cG-\E_0G|\leq\delta\E_0|G|.
  \label{eq:tilt-bound}
@@ -782,14 +505,7 @@ At $c=c_0=1/32$, this lower bound is $0.1045185\ldots>1/10$.
 
 \subsection{Tensor and scaling details}
 
-The target density for one block transforms as
-\[
- e^{-V_a(x,y)}dx\,dy
- =a^{-1/2}e^{-U(s,y)}ds\,dy.
-\]
-The Jacobian cancels upon normalization, so the $(S,Y)$ target is exactly
-$P_{c_0}$ for every $a$. Equation~\eqref{eq:laplacian} follows by direct
-differentiation. Applying Lemma~\ref{lem:weak} to $X=S/\sqrt a$ gives
+The target density for one block transforms as \[ e^{-V_a(x,y)}dx\,dy =a^{-1/2}e^{-U(s,y)}ds\,dy. \] The Jacobian cancels upon normalization, so the $(S,Y)$ target is exactly $P_{c_0}$ for every $a$. Equation~\eqref{eq:laplacian} follows by direct differentiation. Applying Lemma~\ref{lem:weak} to $X=S/\sqrt a$ gives
 \begin{align*}
  -\frac14\Cov_\pi(X,\Delta V_a)
  &=\frac{c_0(1+a)}{4\sqrt a}
@@ -798,136 +514,35 @@ differentiation. Applying Lemma~\ref{lem:weak} to $X=S/\sqrt a$ gives
 \end{align*}
 as claimed.
 
-For $r$ product blocks, the ULA kernel and both invariant laws tensorize. The
-mean-difference vector has $r$ equal soft-coordinate entries and hence norm
-$\sqrt r$ times the one-block difference. Finally, if
-$\widetilde V(z)=V(\sqrt\beta z)$ and $u=\sqrt\beta z$, then ULA with potential
-$\widetilde V$ and step $h$ becomes base ULA with step $\beta h$ in $u$.
-Also
-\[
- \W(\widetilde\pi,\widehat{\widetilde\pi}_h)
- =\beta^{-1/2}\W(\pi,\widehat\pi_{\beta h}).
-\]
-Dividing by $h$ proves the $\sqrt\beta$ scaling used in
-Theorem~\ref{thm:minimax}.
+For $r$ product blocks, the ULA kernel and both invariant laws tensorize. The mean-difference vector has $r$ equal soft-coordinate entries and hence norm $\sqrt r$ times the one-block difference. Finally, if $\widetilde V(z)=V(\sqrt\beta z)$ and $u=\sqrt\beta z$, then ULA with potential $\widetilde V$ and step $h$ becomes base ULA with step $\beta h$ in $u$. Also \[ \W(\widetilde\pi,\widehat{\widetilde\pi}_h) =\beta^{-1/2}\W(\pi,\widehat\pi_{\beta h}). \] Dividing by $h$ proves the $\sqrt\beta$ scaling used in Theorem~\ref{thm:minimax}.
 
-For completeness, the average coordinatewise smoothness of
-\citet{dalalyan2026average} can also be read off exactly. For the scaled full
-target it is
-\[
- M_{\rm av}=\frac{\beta}{d}\left[
- r\{a(C+c_0)+m+c_0\}+a+1+\ell\right].
-\]
-Since $r\geq d/5$ and $m+c_0=17/32$, this lies between
-$17\beta/160$ and $\beta$. Thus its average condition number and the global
-condition number are within universal constant factors.
+For completeness, the average coordinatewise smoothness of \citet{dalalyan2026average} can also be read off exactly. For the scaled full target it is \[ M_{\rm av}=\frac{\beta}{d}\left[ r\{a(C+c_0)+m+c_0\}+a+1+\ell\right]. \] Since $r\geq d/5$ and $m+c_0=17/32$, this lies between $17\beta/160$ and $\beta$. Thus its average condition number and the global condition number are within universal constant factors.
 
 \section{Invariant continuity and the mixing construction}
 \label{app:mixing}
 
-We give the omitted details in Theorem~\ref{thm:mixing}. It is enough to work
-with the normalized block, whose step is $t=\beta h\in(0,1]$. If its best
-strong-convexity constant is $\lambda>0$, synchronous coupling gives
+We give the omitted details in Theorem~\ref{thm:mixing}. It is enough to work with the normalized block, whose step is $t=\beta h\in(0,1]$. If its best strong-convexity constant is $\lambda>0$, synchronous coupling gives
 \begin{equation}
  \W(\mu P_t,\nu P_t)\leq(1-\lambda t)\W(\mu,\nu).
  \label{eq:contraction}
 \end{equation}
 Thus $P_t$ has a unique invariant law $\widehat\pi_t$.
 
-We first prove continuity for $t$ bounded away from zero. Couple one $P_t$ and
-one $P_{t'}$ update from the same $X$ and Gaussian $Z$. Their difference is
-\[
- (t'-t)\nabla V(X)+\sqrt2(\sqrt t-\sqrt{t'})Z.
-\]
-Stationary second moments are uniformly bounded on every compact subinterval
-of $(0,1]$. Since the gradient is Lipschitz, the one-step $L^2$ difference
-tends to zero as $t'\to t$. Applying~\eqref{eq:contraction} to one side of the
-invariance equations gives
-\[
- \W(\widehat\pi_t,\widehat\pi_{t'})
- \leq\frac{
- \W(\widehat\pi_tP_t,\widehat\pi_tP_{t'})}
- {\lambda t'},
-\]
-which proves continuity near any $t>0$.
+We first prove continuity for $t$ bounded away from zero. Couple one $P_t$ and one $P_{t'}$ update from the same $X$ and Gaussian $Z$. Their difference is \[ (t'-t)\nabla V(X)+\sqrt2(\sqrt t-\sqrt{t'})Z. \] Stationary second moments are uniformly bounded on every compact subinterval of $(0,1]$. Since the gradient is Lipschitz, the one-step $L^2$ difference tends to zero as $t'\to t$. Applying~\eqref{eq:contraction} to one side of the invariance equations gives \[ \W(\widehat\pi_t,\widehat\pi_{t'}) \leq\frac{ \W(\widehat\pi_tP_t,\widehat\pi_tP_{t'})} {\lambda t'}, \] which proves continuity near any $t>0$.
 
-Next, the target cannot be invariant under any positive ULA step. For a
-$p$-dimensional ULA state $X$ at stationarity, expanding
-$\E\|X-t\nabla V(X)+\sqrt{2t}Z\|^2=\E\|X\|^2$ gives
-\[
- \E[X^\top\nabla V(X)]
- =p+\frac t2\E\|\nabla V(X)\|^2.
-\]
-Under the target, integration by parts gives
-$\E[X^\top\nabla V(X)]=p$. Strong convexity makes the remaining expectation
-strictly positive. Hence $\widehat\pi_t\neq\pi$ for every $t>0$.
+Next, the target cannot be invariant under any positive ULA step. For a $p$-dimensional ULA state $X$ at stationarity, expanding $\E\|X-t\nabla V(X)+\sqrt{2t}Z\|^2=\E\|X\|^2$ gives \[ \E[X^\top\nabla V(X)] =p+\frac t2\E\|\nabla V(X)\|^2. \] Under the target, integration by parts gives $\E[X^\top\nabla V(X)]=p$. Strong convexity makes the remaining expectation strictly positive. Hence $\widehat\pi_t\neq\pi$ for every $t>0$.
 
-Suppose now that~\eqref{eq:accuracy} holds but $t_n$ does not tend to zero.
-Along a subsequence, $t_n\to t_\star>0$. The translated anchor has scaled mean
-$R(1-t_n/\kappa)^{k_n}$, so accuracy implies $k_n\to\infty$. On a compact
-subinterval containing this subsequence, invariant continuity bounds
-$\W(\pi,\widehat\pi_{t_n})$ uniformly, while \eqref{eq:contraction} gives
-\[
- \W(\pi P_{t_n}^{k_n},\widehat\pi_{t_n})
- \leq(1-a t_n)^{k_n}\W(\pi,\widehat\pi_{t_n})\longrightarrow0.
-\]
-Projection of
-\eqref{eq:accuracy} onto a nonlinear block then forces
-$\widehat\pi_{t_n}\to\pi$. Invariant continuity would give
-$\widehat\pi_{t_\star}=\pi$, contradicting the preceding paragraph. Therefore
-$t_n\to0$.
+Suppose now that~\eqref{eq:accuracy} holds but $t_n$ does not tend to zero. Along a subsequence, $t_n\to t_\star>0$. The translated anchor has scaled mean $R(1-t_n/\kappa)^{k_n}$, so accuracy implies $k_n\to\infty$. On a compact subinterval containing this subsequence, invariant continuity bounds $\W(\pi,\widehat\pi_{t_n})$ uniformly, while \eqref{eq:contraction} gives \[ \W(\pi P_{t_n}^{k_n},\widehat\pi_{t_n}) \leq(1-a t_n)^{k_n}\W(\pi,\widehat\pi_{t_n})\longrightarrow0. \] Projection of \eqref{eq:accuracy} onto a nonlinear block then forces $\widehat\pi_{t_n}\to\pi$. Invariant continuity would give $\widehat\pi_{t_\star}=\pi$, contradicting the preceding paragraph. Therefore $t_n\to0$.
 
-For one scaled nonlinear block, \eqref{eq:upper} gives
-\[
- \sqrt\alpha\,\W(\pi^{\rm blk},\widehat\pi_h^{\rm blk})
- \leq6\sqrt2\,t.
-\]
-Product coupling gives $6\sqrt{2r}\,t$ for all $r$ blocks. Their contraction
-factor is at most $(1-t/\kappa)^k$. The translated-anchor mean and accuracy give
-$(1-t_n/\kappa)^{k_n}\leq\epsilon_n/R$, proving
-\eqref{eq:block-burnin}.
+For one scaled nonlinear block, \eqref{eq:upper} gives \[ \sqrt\alpha\,\W(\pi^{\rm blk},\widehat\pi_h^{\rm blk}) \leq6\sqrt2\,t. \] Product coupling gives $6\sqrt{2r}\,t$ for all $r$ blocks. Their contraction factor is at most $(1-t/\kappa)^k$. The translated-anchor mean and accuracy give $(1-t_n/\kappa)^{k_n}\leq\epsilon_n/R$, proving \eqref{eq:block-burnin}.
 
-For each nonlinear block, the scaled stationary soft-coordinate mean
-difference divided by $t$ tends to a value greater than $1/1280$. Hence for all
-sufficiently small $t$, the norm over the $r$ orthogonal soft coordinates is at
-least $t\sqrt r/2560$. The distance from the time-$k_n$ block law to its
-invariant law is at most the right side of~\eqref{eq:block-burnin}. Since
-$\epsilon_n\to0$, subtracting these two bounds gives
-\eqref{eq:step-necessary}.
+For each nonlinear block, the scaled stationary soft-coordinate mean difference divided by $t$ tends to a value greater than $1/1280$. Hence for all sufficiently small $t$, the norm over the $r$ orthogonal soft coordinates is at least $t\sqrt r/2560$. The distance from the time-$k_n$ block law to its invariant law is at most the right side of~\eqref{eq:block-burnin}. Since $\epsilon_n\to0$, subtracting these two bounds gives \eqref{eq:step-necessary}.
 
-Finally, translating the target by $R/\sqrt\alpha$ in one coordinate proves
-\eqref{eq:init}. Under one ULA step, the translated anchor mean is multiplied by
-$1-\alpha h=1-t/\kappa$. Induction gives the exact scaled mean
-$R(1-t/\kappa)^k$, which proves~\eqref{eq:anchor-necessary} and completes the
-argument.
+Finally, translating the target by $R/\sqrt\alpha$ in one coordinate proves \eqref{eq:init}. Under one ULA step, the translated anchor mean is multiplied by $1-\alpha h=1-t/\kappa$. Induction gives the exact scaled mean $R(1-t/\kappa)^k$, which proves~\eqref{eq:anchor-necessary} and completes the argument.
 
 \section{Why Gaussian targets miss the condition factor}
 \label{app:gaussian}
 
-Let $V(x)=x^\top Hx/2$ with eigenvalues $\lambda_1,\ldots,\lambda_d$. In the
-eigenbasis, the target standard deviation in coordinate $i$ is
-$\lambda_i^{-1/2}$. The ULA recursion is an autoregression with invariant
-standard deviation
-\[
- \widehat\sigma_i=
- \frac1{\sqrt{\lambda_i(1-h\lambda_i/2)}}.
-\]
-The optimal transport between the centered diagonal Gaussians is coordinatewise,
-so
-\[
- \W^2(\widehat\pi_h,\pi)
- =\sum_{i=1}^d\frac1{\lambda_i}
- \left((1-h\lambda_i/2)^{-1/2}-1\right)^2.
-\]
-Expanding each term gives
-\[
- \lim_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h
- =\frac14\left(\sum_{i=1}^d\lambda_i\right)^{1/2},
-\]
-which is~\eqref{eq:gaussian}. For one eigenvalue $\alpha$ and the rest at
-$\beta$, this coefficient remains $O(\sqrt{\beta d})$. The slow coordinate
-does create the $\kappa$ contraction time, but it does not amplify stationary
-bias. The nonlinear curvature statistic in~\eqref{eq:laplacian} is what joins
-the two obstructions.
+Let $V(x)=x^\top Hx/2$ with eigenvalues $\lambda_1,\ldots,\lambda_d$. In the eigenbasis, the target standard deviation in coordinate $i$ is $\lambda_i^{-1/2}$. The ULA recursion is an autoregression with invariant standard deviation \[ \widehat\sigma_i= \frac1{\sqrt{\lambda_i(1-h\lambda_i/2)}}. \] The optimal transport between the centered diagonal Gaussians is coordinatewise, so \[ \W^2(\widehat\pi_h,\pi) =\sum_{i=1}^d\frac1{\lambda_i} \left((1-h\lambda_i/2)^{-1/2}-1\right)^2. \] Expanding each term gives \[ \lim_{h\downarrow0}\frac{\W(\widehat\pi_h,\pi)}h =\frac14\left(\sum_{i=1}^d\lambda_i\right)^{1/2}, \] which is~\eqref{eq:gaussian}. For one eigenvalue $\alpha$ and the rest at $\beta$, this coefficient remains $O(\sqrt{\beta d})$. The slow coordinate does create the $\kappa$ contraction time, but it does not amplify stationary bias. The nonlinear curvature statistic in~\eqref{eq:laplacian} is what joins the two obstructions.
 
 \end{document}
