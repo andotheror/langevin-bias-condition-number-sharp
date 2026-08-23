@@ -44,8 +44,6 @@ Langevin Monte Carlo, unadjusted Langevin algorithm, stationary bias, Wasserstei
 
 ## Files
 
-- `main.pdf`
-- `main.tex`
-- `references.bib`
-- `aistats2027.sty`, `fancyhdr.sty`
-- `main.pdf.ots`, `README.md.ots` OpenTimestamps priority proofs
+- `main_old_2026-08-05.pdf`, the paper as first published, with its OpenTimestamps proof `main_old_2026-08-05.pdf.ots`.
+- `main.pdf`, the current version.
+- source: `aistats2027.sty`, `main.tex`, `references.bib`.
