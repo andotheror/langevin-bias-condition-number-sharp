@@ -1,5 +1,9 @@
 # Curvature Coupling Makes Langevin Bias Condition-Number Sharp
 
+How strongly can ill-conditioning affect the long-run sampling error of Langevin Monte Carlo without a Metropolis correction?
+
+[Full text](https://andotheror.github.io/p/curvature-coupling-makes-langevin-bias-condition-number-sharp.pdf) | [Paper page](https://andotheror.github.io/p/curvature-coupling-makes-langevin-bias-condition-number-sharp.html) | [DOI](https://doi.org/10.5281/zenodo.22060807)
+
 ## Abstract
 
 The unadjusted Langevin algorithm (ULA) has stationary Wasserstein bias at most $6h\sqrt{\kappa\beta d}$ for a potential with strong convexity $\alpha$, smoothness $\beta$, and condition number $\kappa=\beta/\alpha$. Gaussian examples show that the step-size and dimension dependences are necessary, but their first-order bias is only $\sqrt{\mathrm{tr}\\,H}/4$. They do not explain whether the remaining condition-number factor is real.
