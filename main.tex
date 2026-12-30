@@ -8,6 +8,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
 \newcommand{\R}{\mathbb R}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\W}{W_2}
@@ -33,7 +34,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-The unadjusted Langevin algorithm with step size $h$ has a stationary Wasserstein bias of at most $6h\sqrt{\kappa\beta d}$ if the Hessian of the potential lies between $\alpha I$ and $\beta I$ and $\kappa=\beta/\alpha$. Gaussian examples show that the dependence on $h$ and $d$ is necessary, but they do not show that the condition number is needed. We construct one smooth target for each $(\alpha,\beta,d)$ with $d\ge4$ and $\kappa\ge8$ for which the bias is at least $c\,h\sqrt{\kappa\beta d}$ for all $h\le1/\beta$. The same target determines the number of iterations for all step-size schedules, including those that change in every iteration. To reach the scaled error $\eps$ from the scaled distance $R\ge2\eps$, the best schedule needs $\Theta(\kappa(\sqrt d/\eps+\log(R/\eps)))$ iterations, while the best constant step needs $\Theta(\kappa(1+\sqrt d/\eps)\log(R/\eps))$. So a schedule can save a logarithm but not the condition number. In the target a stiff and a soft coordinate are coupled weakly. The discretization changes the mean curvature along the stiff coordinate, and this moves the mean of the soft coordinate. For the proof we follow the slow eigenfunction of the coupled diffusion. In this observable every step adds a positive bias, whatever the previous steps were.
+The unadjusted Langevin algorithm with step size $h$ has a stationary Wasserstein bias of at most $6h\sqrt{\kappa\beta d}$ if the Hessian of the potential lies between $\alpha I$ and $\beta I$ and $\kappa=\beta/\alpha$. Gaussian examples show that the dependence on $h$ and $d$ is necessary, but they do not show that the condition number is needed. We construct one smooth target for each $(\alpha,\beta,d)$ with $d\ge4$ and $\kappa\ge8$ for which the bias is at least $c\,h\sqrt{\kappa\beta d}$ for all $h\le1/\beta$. The same target determines the number of iterations for all step-size schedules, including those that change in every iteration. To reach the scaled error $\eps$ from the scaled distance $R\ge2\eps$, the best schedule needs $\Theta(\kappa(\sqrt d/\eps+\log(R/\eps)))$ iterations, while the best constant step needs $\Theta(\kappa(1+\sqrt d/\eps)\log(R/\eps))$. So a schedule can save a logarithm but not the condition number. Random steps and a random stopping time that do not depend on the states do not help either, even if only the expected number of iterations is counted. In the target a stiff and a soft coordinate are coupled weakly. The discretization changes the mean curvature along the stiff coordinate, and this moves the mean of the soft coordinate. For the proof we follow the slow eigenfunction of the coupled diffusion. In this observable every step adds a positive bias, whatever the previous steps were.
 \end{abstract}
 
 \section{Introduction}
@@ -79,11 +80,21 @@ Conversely, for every potential with \eqref{eq:class} and every start with $\sqr
 
 The schedule for the upper bound starts with steps $\frac1\beta$ and then halves the step every $O(\kappa/(\beta h))$ iterations. That variable steps remove a logarithm is known for earlier bounds \citep{dalalyan2019user}. The theorem shows that they cannot do more. The schedule may depend on $V$, $R$ and $\eps$, but not on the random states.
 
+Random steps can accelerate gradient descent on separable convex functions \citep{altschuler2024random}, and some guarantees for ULA concern an iterate that is drawn at random from the trajectory \citep{durmus2019convex}. Neither changes the picture.
+
+\begin{theorem}\label{thm:random}
+Let $V$, $R$ and $\eps$ be as in Theorem~\ref{thm:schedule}. Let the number of iterations $N\ge1$ and the steps $h_1,\ldots,h_N\in(0,\frac1\beta]$ be random with an arbitrary joint law, independent of the start $X_0\sim\nu_R$ and of the noise. If $\sqrt\alpha\,\W(\Law(X_N),\pi)\le\eps$, then
+\[\E N\ge c\,\kappa\Bigl(\frac{\sqrt d}\eps+\log\frac R\eps\Bigr).\]
+If in addition all steps are equal to a fixed $h$, then $\E N\ge c\,\kappa(1+\frac{\sqrt d}\eps)\log\frac R\eps$.
+\end{theorem}
+
+The law of $X_N$ is a mixture over the schedules. In general the errors of the components of a mixture can cancel. Here they cannot, because they all have the same sign.
+
 \paragraph{Idea.} In the target a soft coordinate $x$ of scale $\alpha^{-1/2}$ and a stiff coordinate $y$ of scale $\beta^{-1/2}$ are coupled by a small bounded term. A step of size $h$ increases the variance of $y$ by a relative amount of order $\beta h$. The coupling translates this change into a force on $x$. The force is weak, but the soft coordinate accumulates it over a time of order $\frac1\alpha$, so its mean moves by the order of $\beta h$ standard deviations, that is by $h\sqrt{\kappa\beta}$. With $d/2$ independent copies the distances add up to $h\sqrt{\kappa\beta d}$. For Gaussian targets there is no such force.
 
 If the steps change, the error at time $n$ is a sum of contributions with both signs, and small contributions from recent small steps could be cancelled by errors from old large steps. We avoid this by replacing the soft coordinate by a nearby function $\chi$, the slow eigenfunction of the diffusion. Then the recursion for $\E\chi(X_j)$ is closed up to the local error of one step, and we show that this local error is always positive and of order $(\beta h_j)^2/\kappa$.
 
-\paragraph{Related work.} \citet{chen2026midpoint} show for Heun's method that a coupling between oscillating coordinates and a weakly confined coordinate can turn a local error into a shift of the mean. Their lower bound has the right dependence on $d$ and $\eps$ for bounded $\kappa$, and their target depends on the step size. Here the integrator is ULA, the target is fixed, and we obtain the right power of $\kappa$ and all schedules. Weak expansions of invariant laws of numerical schemes are classical \citep{talay1990expansion,kopec2015weak}, and \citet{chen2026delocalization} use them to show that products can have a mean bias of order $\sqrt d$. Better bounds are possible for average smoothness \citep{dalalyan2026average}, for marginals and weak interactions \citep{lacker2025hierarchical,chen2026ridge}, and for other integrators \citep{chen2026hamiltonian}. Our target is a product of two-dimensional blocks, and its average smoothness is of order $\beta$, so its difficulty comes neither from dense interactions nor from a few bad directions. \citet{perbost2026diffusion} study how diffusion models avoid the dependence of Langevin methods on the conditioning for Gaussian targets. For the Metropolis-adjusted algorithm there is no bias, and lower bounds come from the acceptance rate and the spectral gap \citep{wu2022minimax}.
+\paragraph{Related work.} \citet{chen2026midpoint} show for Heun's method that a coupling between oscillating coordinates and a weakly confined coordinate can turn a local error into a shift of the mean. Their lower bound has the right dependence on $d$ and $\eps$ for bounded $\kappa$, and their target depends on the step size. Here the integrator is ULA, the target is fixed, and we obtain the right power of $\kappa$ and all schedules. Weak expansions of invariant laws of numerical schemes are classical \citep{talay1990expansion,kopec2015weak}, and \citet{chen2026delocalization} use them to show that products can have a mean bias of order $\sqrt d$. Better bounds are possible for average smoothness \citep{dalalyan2026average}, for marginals and weak interactions \citep{lacker2025hierarchical,chen2026ridge}, and for other integrators \citep{chen2026hamiltonian}. Our target is a product of two-dimensional blocks, and its average smoothness is of order $\beta$, so its difficulty comes neither from dense interactions nor from a few bad directions. \citet{perbost2026diffusion} study how diffusion models avoid the dependence of Langevin methods on the conditioning for Gaussian targets. \citet{papagiannouli2026abruptly} ask how abruptly ULA converges to its own stationary law $\hat\pi_h$, whereas we measure the distance to $\pi$. For the Metropolis-adjusted algorithm there is no bias, and lower bounds come from the acceptance rate and the spectral gap \citep{wu2022minimax}.
 
 \section{The target}\label{sec:target}
 
@@ -164,7 +175,7 @@ where, with $\delta=\delta_t$ and all other functions at $\hat Y_t$,
 &+2\sum_lD_l\,\partial_lb_i\,\partial_l\partial_i\chi\\
 &+\Bigl(\sum_lD_l\partial_l^2b_i-\langle Db(z),\nabla b_i\rangle\Bigr)\partial_i\chi\Bigr].
 \end{align*}
-Every term of $\Psi$ contains the factor $D_1=a$ or a derivative of $\chi$ in $y$, which is $O(a\,w)$ by Lemma~\ref{lem:eigen}. So $\Psi$ and its first two derivatives in $c$ and in the positions are at most $Ca$ times a polynomial in $|z|$ and $|\hat Y_t|$. The chain itself is a smooth function of $c$ if the noise is fixed. The derivative $\partial_cY_j$ satisfies the linear recursion with matrix $I-h_jD\nabla b$ and inhomogeneity $-h_jD\nabla F$. In the maximum norm the first row contracts by $1-h_ja(2-2c)$ and the second by $1-h_j(\frac12-2c)$, and the inhomogeneities are at most $h_ja$ and $h_j$. So $|\partial_cY_j|\le3$, and in the same way $|\partial_c^2Y_j|\le C$. For $Y_0$ we use the stationary diffusions, coupled for all $c$ by the same Brownian motion from the remote past, to which the same argument applies. All moments of the chain are bounded uniformly, and \eqref{eq:local} gives the second part of \eqref{eq:two}.
+Every term of $\Psi$ contains the factor $D_1=a$ or a derivative of $\chi$ in $y$, which is $O(a\,w)$ by Lemma~\ref{lem:eigen}. So $\Psi$ and its first two derivatives in $c$ and in the positions are at most $Ca$ times a polynomial in $|z|$ and $|\hat Y_t|$. The chain itself is a smooth function of $c$ if the noise is fixed. The derivative $\partial_cY_j$ satisfies the linear recursion with matrix $I-h_jD\nabla b$ and inhomogeneity $-h_jD\nabla F$. In the maximum norm the first row contracts by $1-h_ja(2-2c)$ and the second by $1-h_j(\frac12-2c)$, and the inhomogeneities are at most $h_ja$ and $h_j$. So $|\partial_cY_j|\le3$, and in the same way $|\partial_c^2Y_j|\le C$. For $Y_0$ we use the stationary diffusions, coupled for all $c$ by the same Brownian motion from the remote past, to which the same argument applies. All moments of the chain are bounded uniformly, and Appendix~\ref{app:diff} justifies the differentiation under the expectation. So \eqref{eq:local} gives the second part of \eqref{eq:two}.
 
 \paragraph{The first derivative.} For $c=0$ the chain has independent centered Gaussian coordinates with variances $\frac12+p$ and $2+q$, where $p=q=0$ at the start and one step gives
 \begin{equation}\label{eq:var}
@@ -220,6 +231,20 @@ which gives $n\ge c\frac{\kappa\sqrt d}\eps$. This proves \eqref{eq:lowsched}. F
 So $h\le\frac{C\eps}{\sqrt d}$, in addition to $h\le1$. With \eqref{eq:time} the number $n=\frac{T_n}h$ is at least $c\kappa\max\{1,\frac{\sqrt d}\eps\}\log\frac R\eps$.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+Let $\beta=1$ and let $\sigma=(N,h_1,\ldots,h_N)$. Given $\sigma$, the chain is ULA with a deterministic schedule. So $\E[\chi(Y_N)\mid\sigma]\ge c_2aS_N$ for each block, with $S_N$ from the proof of Lemma~\ref{lem:trans}, and $\E\chi(Y_N)\ge c_2a\,\E S_N$. The rest of that proof uses only expectations under the law of $X_N$ and bounded second moments, so
+\begin{equation}\label{eq:mix}
+\eps\ge c_3\frac{\sqrt d}\kappa\,\E S_N .
+\end{equation}
+Let $T=T_N$. The mean of $\sqrt\alpha u$ after $N$ steps is $R\,\E\prod_j(1-\frac{h_j}\kappa)\ge R\,\E e^{-1.1T/\kappa}$, so $\E e^{-1.1T/\kappa}\le\frac\eps R$. By Markov's inequality $\Prob(T\le t)\le e^{1.1t/\kappa}\frac\eps R$ for all $t$. For $t=\frac\kappa{2.2}\log\frac R\eps$ this is at most $(\frac\eps R)^{1/2}\le0.71$, and since $N\ge T$,
+\begin{equation}\label{eq:randtime}
+\E N\ge\E T\ge0.13\,\kappa\log\frac R\eps .
+\end{equation}
+For $t=0.3\kappa$ it is at most $\frac12e^{0.33}\le0.7$. So the event $A=\{T>0.3\kappa\}$ has probability at least $0.3$. On $A$ the steps with $T_N-T_j\le0.3\kappa$ have a sum of at least $0.3\kappa$, and their weights in $S_N$ are at least $e^{-0.9}$. Hence $S_N\ge\frac{0.03\,\kappa^2}N$ on $A$. The Cauchy--Schwarz inequality gives $\Prob(A)^2\le\E[\frac{1_A}N]\,\E N$, so
+\[\E S_N\ge0.03\,\kappa^2\,\frac{\Prob(A)^2}{\E N}\ge\frac{0.0027\,\kappa^2}{\E N},\]
+and \eqref{eq:mix} gives $\E N\ge c\frac{\kappa\sqrt d}\eps$. If all steps are equal to $h$, then $S_N\ge\frac{\kappa h}3(1-e^{-0.9})$ on $A$, so \eqref{eq:mix} gives $h\le\frac{C\eps}{\sqrt d}$, and $\E N=\frac{\E T}h$ is bounded from below by \eqref{eq:randtime}.
+\end{proof}
+
 \begin{proof}[Upper bounds]
 Let $\beta=1$ and let $e_j$ be the scaled error after $j$ steps. By synchronous coupling and \eqref{eq:upper}, $n$ steps of size $h$ change an error $e$ to at most
 \begin{equation}\label{eq:stage}
@@ -243,7 +268,7 @@ For the constant step $h=\min\{1,\frac\eps{12\sqrt d}\}$ this is at most $\eps$ 
 
 \section{Discussion}
 
-The bias of ULA under \eqref{eq:class} is of order $h\sqrt{\kappa\beta d}$, and no choice of steps in $(0,\frac1\beta]$ avoids the resulting $\frac{\kappa\sqrt d}\eps$ iterations. The lower bounds hold for one start and one target per $(\alpha,\beta,d)$, and the transient and the bias occur in the same run. They are lower bounds for ULA and not for sampling in general. Metropolis adjustment, other integrators and preconditioning all change the picture. In our target the curvatures $\alpha$ and $\beta$ belong to different coordinates, so a diagonal preconditioner removes the difficulty. A random or adaptive choice of the steps is not covered, because the local error would then be weighted by the state. It would also be interesting to find the best constant in Theorem~\ref{thm:bias}. The constants from Lemma~\ref{lem:eigen} are not explicit, and only Proposition~\ref{prop:explicit} gives a number.
+The bias of ULA under \eqref{eq:class} is of order $h\sqrt{\kappa\beta d}$, and no choice of steps in $(0,\frac1\beta]$ in advance, deterministic or random, avoids the resulting $\frac{\kappa\sqrt d}\eps$ iterations. The lower bounds hold for one start and one target per $(\alpha,\beta,d)$, and the transient and the bias occur in the same run. They are lower bounds for ULA and not for sampling in general. Metropolis adjustment, other integrators and preconditioning all change the picture. In our target the curvatures $\alpha$ and $\beta$ belong to different coordinates, so a diagonal preconditioner removes the difficulty. Random steps are covered if they do not depend on the states. Steps that are chosen adaptively from the current state are not covered, because the local error is positive only on average over the states, and an adaptive rule could use this. It would also be interesting to find the best constant in Theorem~\ref{thm:bias}. The constants from Lemma~\ref{lem:eigen} are not explicit, and only Proposition~\ref{prop:explicit} gives a number.
 
 \bibliography{refs}
 \bibliographystyle{icml2027}
@@ -300,5 +325,17 @@ If $\theta_2=0$, the exponent is at most $-6a$, and the integral is at most $C\|
 Here $\partial_s^3\partial_y\psi$ is $O(a\|\psi\|)$ in the norm $\|\cdot\|_w$, and (iii) gives $\int e^{-6a\tau}\min\{1,a\tau\}^{-1/2}a\,d\tau\le C$. This proves \eqref{eq:mapbound}.
 
 \paragraph{Conclusion.} The map is a polynomial in $c$ and $\psi$, and its Lipschitz constant on the unit ball is at most $Cc$. For $c\le c_1$ it has a unique fixed point there, with $\|\psi\|\le Cc$. The map is a sum of bounded multilinear maps on $\mathcal X$ of degree at most two with coefficients that are polynomials in $c$ and with bounds that do not depend on $a$. Its derivative in $\psi$ has norm at most $\frac12$, so by the implicit function theorem the fixed point is a smooth function of $c$ whose first two derivatives are bounded in the norm $\|\cdot\|$ uniformly in $a$, and $\frac\lambda a$ has bounded derivatives by \eqref{eq:fix}. We add the constant to $\psi$ for which $P_c\chi=0$. Integrating \eqref{eq:fix} against $P_c$, which is invariant for $\cL_c$, shows that then the constant in the equation is zero. For $c=0$ the solution is $\psi=0$. \qed
+
+\section{Derivatives in the coupling}\label{app:diff}
+We give the recursions that are used for the second derivative in the proof of Proposition~\ref{prop:drift}. Let $D=\diag(a,1)$ and $H=\nabla^2U_c$. Fix the noise and write $V_j=\partial_cY_j$ and $W_j=\partial_c^2Y_j$. Since $U_c=U_0+cF$ with a quadratic $U_0$, a step of size $h$ gives
+\begin{align*}
+V_j&=(I-hDH)V_{j-1}-hD\,\nabla F,\\
+W_j&=(I-hDH)W_{j-1}-hD\bigl(c\,\nabla^3F[V_{j-1},V_{j-1}]+2\nabla^2F\,V_{j-1}\bigr),
+\end{align*}
+where all functions are evaluated at $Y_{j-1}$. The rows of $I-hDH$ have absolute sums of at most $1-ha(2-2c)$ and $1-h(\frac12-2c)$. All derivatives of $F$ are bounded by one. So if $|V_{j-1}|_\infty\le3$, then the first coordinate of $V_j$ is at most $3-ha(6-6c-1)\le3$ and the second at most $3-h(\frac32-6c-1)\le3$ in absolute value, as $c\le\frac1{32}$. In the same way $|W_j|_\infty\le C$ follows from $|W_{j-1}|_\infty\le C$ for a large absolute constant $C$, because the inhomogeneities are at most $C'ha$ and $C'h$. The same recursions with $t$ in place of $h$ hold for the interpolation $\hat Y_t$.
+
+For the start let $Z^T_t$ be the diffusion with the drift $-D\nabla U_c$ that is at zero at time $-T$, driven by a Brownian motion that does not depend on $c$ and $T$. The derivatives of $Z^T_t$ in $c$ satisfy the linear differential equations that correspond to the recursions above, so they have the same bounds. For $T<T'$ the difference of $Z^T_0$ and $Z^{T'}_0$ is at most $e^{-aT}|Z^{T'}_{-T}|_\infty$, and all moments of its supremum over $c$ tend to zero exponentially in $T$. The differences of the first two derivatives satisfy linear equations with the same contraction and with inhomogeneities that are at most a constant times the previous differences, so the same holds for them, uniformly in $c\in[0,\frac1{32}]$. Hence $Y_0=\lim_{T\to\infty}Z^T_0$ exists, has the law $P_c$, and is twice differentiable in $c$ with the same bounds.
+
+It follows that $|Y_j(c)-Y_j(0)|_\infty\le3c$ for all $c\le\frac1{32}$. The chain $Y_j(0)$ is Gaussian with bounded variances, so $\E\sup_c|Y_j|^m\le C_m$ for all $m$, and the same holds for $\hat Y_t$. The function $\Psi$ in \eqref{eq:local} and its first two derivatives in $c$ and in the positions are at most $Ca$ times a polynomial in $|z|$ and $|\hat Y_t|$, which is therefore an integrable bound that does not depend on $c$. By dominated convergence $\E\Psi$ is twice differentiable in $c$, its second derivative is at most $Ca$, and the factor $\int_0^h(h-t)dt=\frac{h^2}2$ gives $|D_j''(c)|\le Cah^2$. The derivatives of $\frac\lambda a$ are bounded as well by Lemma~\ref{lem:eigen}, so the exponential factor in \eqref{eq:local} causes only terms of the same order. \qed
 
 \end{document}
