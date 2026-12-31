@@ -34,7 +34,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-The unadjusted Langevin algorithm with step size $h$ has a stationary Wasserstein bias of at most $6h\sqrt{\kappa\beta d}$ if the Hessian of the potential lies between $\alpha I$ and $\beta I$ and $\kappa=\beta/\alpha$. Gaussian examples show that the dependence on $h$ and $d$ is necessary, but they do not show that the condition number is needed. We construct one smooth target for each $(\alpha,\beta,d)$ with $d\ge4$ and $\kappa\ge8$ for which the bias is at least $c\,h\sqrt{\kappa\beta d}$ for all $h\le1/\beta$. The same target determines the number of iterations for all step-size schedules, including those that change in every iteration. To reach the scaled error $\eps$ from the scaled distance $R\ge2\eps$, the best schedule needs $\Theta(\kappa(\sqrt d/\eps+\log(R/\eps)))$ iterations, while the best constant step needs $\Theta(\kappa(1+\sqrt d/\eps)\log(R/\eps))$. So a schedule can save a logarithm but not the condition number. Random steps and a random stopping time that do not depend on the states do not help either, even if only the expected number of iterations is counted. In the target a stiff and a soft coordinate are coupled weakly. The discretization changes the mean curvature along the stiff coordinate, and this moves the mean of the soft coordinate. For the proof we follow the slow eigenfunction of the coupled diffusion. In this observable every step adds a positive bias, whatever the previous steps were.
+The unadjusted Langevin algorithm with step size $h$ has a stationary Wasserstein bias of at most $6h\sqrt{\kappa\beta d}$ if the Hessian of the potential lies between $\alpha I$ and $\beta I$ and $\kappa=\beta/\alpha$. Gaussian examples show that the dependence on $h$ and $d$ is necessary, but they do not show that the condition number is needed. We construct one smooth target for each $(\alpha,\beta,d)$ with $d\ge4$ and $\kappa\ge8$ for which the bias is at least $c\,h\sqrt{\kappa\beta d}$ for all $h\le1/\beta$. The same target determines the number of iterations for all step-size schedules, including those that change in every iteration. To reach the scaled error $\eps$ from the scaled distance $R\ge2\eps$, the best schedule needs $\Theta(\kappa(\sqrt d/\eps+\log(R/\eps)))$ iterations, while the best constant step needs $\Theta(\kappa(1+\sqrt d/\eps)\log(R/\eps))$. So a schedule can save a logarithm but not the condition number. Random steps and a random stopping time that do not depend on the states do not help either, even if only the expected number of iterations is counted. Independence of the states is necessary: for every such potential some rule that chooses the steps from the past states needs a number of iterations that is only polylogarithmic in $1/\eps$. In the target a stiff and a soft coordinate are coupled weakly. The discretization changes the mean curvature along the stiff coordinate, and this moves the mean of the soft coordinate. For the proof we follow the slow eigenfunction of the coupled diffusion. In this observable every step adds a positive bias, whatever the previous steps were.
 \end{abstract}
 
 \section{Introduction}
@@ -45,7 +45,7 @@ Let $\pi\propto e^{-V}$ on $\R^d$ with
 \end{equation}
 The unadjusted Langevin algorithm (ULA) with step sizes $h_1,h_2,\ldots$ computes
 \begin{equation}\label{eq:ula}
-X_{j}=X_{j-1}-h_j\nabla V(X_{j-1})+\sqrt{2h_j}\,\xi_j,\qquad\xi_j\sim N(0,I).
+X_{j}=X_{j-1}-h_j\nabla V(X_{j-1})+\sqrt{2h_j}\,\xi_j,\quad\xi_j\sim N(0,I).
 \end{equation}
 For a constant step $h\le1/\beta$ the chain converges to a law $\hat\pi_h$ that differs from $\pi$. How large is this bias?
 
@@ -89,6 +89,14 @@ If in addition all steps are equal to a fixed $h$, then $\E N\ge c\,\kappa(1+\fr
 \end{theorem}
 
 The law of $X_N$ is a mixture over the schedules. In general the errors of the components of a mixture can cancel. Here they cannot, because they all have the same sign.
+
+What if the steps may depend on the states? Then no bound with a power of $\frac1\eps$ can hold, for any potential.
+
+\begin{theorem}\label{thm:adaptive}
+Let $V$ satisfy \eqref{eq:class} with $\alpha<\beta$ and let $\kappa\ge2$, $0<\eps\le\frac R2$ and $\ell=\log\bigl(2\kappa d(2+R)(1+\frac1\eps)\bigr)$. There are a deterministic number $n\le C\kappa^2d\,\ell^5$ and a rule that chooses every $h_j\in(0,\frac1\beta]$ as a function of $X_0,\ldots,X_{j-1}$ and of independent random numbers, such that ULA started from $\nu_R$ satisfies $\sqrt\alpha\,\W(\Law(X_n),\pi)\le\eps$.
+\end{theorem}
+
+So for $\eps$ below $\frac1{\kappa\sqrt d}$, up to logarithms, rules that look at the states are better than all schedules that do not, although both use the same iteration \eqref{eq:ula}. The rule keeps running ULA and uses rejection sampling to decide when a stretch of the path has the law of the Langevin diffusion. Then it chooses steps so small that the chain practically stops. Like the schedules in Theorem~\ref{thm:schedule} it may use everything about $V$, here the transition densities of the diffusion, so it marks the limit of the lower bound and is not a practical algorithm. Samplers that correct paths of diffusions by rejection and use only gradients exist \citep{beskos2005exact,chen2026exact}, but they use more than the steps of ULA.
 
 \paragraph{Idea.} In the target a soft coordinate $x$ of scale $\alpha^{-1/2}$ and a stiff coordinate $y$ of scale $\beta^{-1/2}$ are coupled by a small bounded term. A step of size $h$ increases the variance of $y$ by a relative amount of order $\beta h$. The coupling translates this change into a force on $x$. The force is weak, but the soft coordinate accumulates it over a time of order $\frac1\alpha$, so its mean moves by the order of $\beta h$ standard deviations, that is by $h\sqrt{\kappa\beta}$. With $d/2$ independent copies the distances add up to $h\sqrt{\kappa\beta d}$. For Gaussian targets there is no such force.
 
@@ -164,7 +172,8 @@ D_j'(0)\ge\frac{a h_j^2}{50}\qquad\text{and}\qquad|D_j''(c)|\le C a h_j^2.
 The claim follows from \eqref{eq:two} if $c_*$ is small.
 
 \paragraph{The second derivative.} Let $z=Y_{j-1}$, $h=h_j$, $D=\diag(a,1)$ and $b=\nabla U_c$. Let $\hat Y_t=z-tDb(z)+\sqrt{2D}B_t$ for $0\le t\le h$, so that $\hat Y_h$ has the law of $Y_j$ given $z$. It\^o's formula for $e^{-\lambda(h-t)}\chi(\hat Y_t)$ gives
-\[D_j=\E\int_0^he^{-\lambda(h-t)}\langle D\delta_t,\nabla\chi(\hat Y_t)\rangle\,dt,\quad\delta_t=b(\hat Y_t)-b(z).\]
+\[D_j=\E\int_0^he^{-\lambda(h-t)}\langle D\delta_t,\nabla\chi(\hat Y_t)\rangle\,dt\]
+with $\delta_t=b(\hat Y_t)-b(z)$.
 The integrand vanishes at $t=0$. A second application of It\^o's formula gives
 \begin{equation}\label{eq:local}
 D_j=\int_0^h(h-t)e^{-\lambda(h-t)}\,\E\,\Psi(z,\hat Y_t)\,dt
@@ -184,7 +193,7 @@ p'&=(1-2ah)^2p+2a^2h^2,\\
 q'&=(1-\tfrac h2)^2q+\tfrac{h^2}2 .
 \end{aligned}
 \end{equation}
-By induction $0\le p\le\frac1{13}$ and $0\le q\le\frac23$. Let
+By induction $0\le p\le\frac1{13}$, $0\le q\le\frac23$. Let
 \[g(p,q)=\E\cos s\cos y=e^{-5/4-(p+q)/2},\qquad g_0=e^{-5/4}.\]
 Let $m_j=\frac d{dc}\E s(Y_j)$ at $c=0$. From \eqref{eq:blockula} we get $m'=(1-2ah)m-ah\,g(p,q)$, and $m_0=-\frac{g_0}2$ by \eqref{eq:stat}. So $\mu=m+\frac{g_0}2\ge0$ satisfies $\mu_0=0$ and
 \begin{equation}\label{eq:mu}
@@ -268,7 +277,7 @@ For the constant step $h=\min\{1,\frac\eps{12\sqrt d}\}$ this is at most $\eps$ 
 
 \section{Discussion}
 
-The bias of ULA under \eqref{eq:class} is of order $h\sqrt{\kappa\beta d}$, and no choice of steps in $(0,\frac1\beta]$ in advance, deterministic or random, avoids the resulting $\frac{\kappa\sqrt d}\eps$ iterations. The lower bounds hold for one start and one target per $(\alpha,\beta,d)$, and the transient and the bias occur in the same run. They are lower bounds for ULA and not for sampling in general. Metropolis adjustment, other integrators and preconditioning all change the picture. In our target the curvatures $\alpha$ and $\beta$ belong to different coordinates, so a diagonal preconditioner removes the difficulty. Random steps are covered if they do not depend on the states. Steps that are chosen adaptively from the current state are not covered, because the local error is positive only on average over the states, and an adaptive rule could use this. It would also be interesting to find the best constant in Theorem~\ref{thm:bias}. The constants from Lemma~\ref{lem:eigen} are not explicit, and only Proposition~\ref{prop:explicit} gives a number.
+The bias of ULA under \eqref{eq:class} is of order $h\sqrt{\kappa\beta d}$, and no choice of steps in $(0,\frac1\beta]$ in advance, deterministic or random, avoids the resulting $\frac{\kappa\sqrt d}\eps$ iterations. The lower bounds hold for one start and one target per $(\alpha,\beta,d)$, and the transient and the bias occur in the same run. They are lower bounds for ULA and not for sampling in general. Metropolis adjustment, other integrators and preconditioning all change the picture. In our target the curvatures $\alpha$ and $\beta$ belong to different coordinates, so a diagonal preconditioner removes the difficulty. Random steps are covered if they do not depend on the states. For steps that depend on the states the bounds fail by Theorem~\ref{thm:adaptive} if $\eps$ is small. We do not know the best number of iterations for such rules, or whether they help for larger $\eps$, where the local error is still positive only on average over the states. It would also be interesting to find the best constant in Theorem~\ref{thm:bias}. The constants from Lemma~\ref{lem:eigen} are not explicit, and only Proposition~\ref{prop:explicit} gives a number.
 
 \bibliography{refs}
 \bibliographystyle{icml2027}
@@ -276,6 +285,48 @@ The bias of ULA under \eqref{eq:class} is of order $h\sqrt{\kappa\beta d}$, and 
 \newpage
 \appendix
 \onecolumn
+
+\section{Proof of Theorem~\ref{thm:adaptive}}\label{app:adaptive}
+Let $\beta=1$, $a=\alpha=\frac1\kappa$, and let the minimum of $V$ be at zero. Then $|\nabla V(x)|\le|x|$ and $x^\top\nabla V(x)\ge a|x|^2$. The constants $C$ may change from line to line. We write $f(x)=e^{\rho|x|^2}$ with $\rho=\frac a8$.
+
+\paragraph{The rule.} First we use $n_0=\lceil\kappa\log(1+R^2)\rceil$ steps of size one. Then there are at most $K$ rounds with $m_0$ steps of size $h$ each, and $\tau=m_0h$ is the duration of a round. Let $x_0,\ldots,x_{m_0}$ be the states in a round, let $q$ be the density of $(x_1,\ldots,x_{m_0})$ given $x_0$ for ULA, and let $p$ be the density of the values at the times $h,2h,\ldots,\tau$ of the Langevin diffusion
+\[dX_t=-\nabla V(X_t)\,dt+\sqrt2\,dB_t\]
+started at $x_0$. At the end of the round we accept with probability $\min\{1,\frac12\frac pq\}$. After the first acceptance, all remaining steps have a very small size $\tilde h$. Without acceptance the next round starts from the last state. The number of steps is $n=n_0+Km_0$ in every case. With a large absolute constant $C_0$, chosen last, we take
+\[\begin{aligned}m&=\lceil C_0\ell\rceil,\qquad K=\lceil C_0\ell\rceil,\qquad m_0=\lceil C_0m^2\tau_0^2d\rceil,\\ h&=\frac{\tau_0}{m_0},\qquad\tau=\tau_0=C_0\kappa\ell .\end{aligned}\]
+So $h\le\frac1{C_0m^2\tau d}$ and $n\le C\kappa^2d\ell^5$, because $\log(1+R^2)\le2\ell$.
+
+\paragraph{Moments.} Let $x'=x-h'\nabla V(x)+\sqrt{2h'}\xi$ with any $h'\in(0,1]$. As $0\preceq I-h'\nabla^2V\preceq(1-ah')I$, we have $|x-h'\nabla V(x)|\le(1-ah')|x|$. The Gaussian integral and $\frac{(1-ah')^2}{1-ah'/2}\le1-ah'$ give
+\begin{equation}\label{eq:lyap}
+\E f(x')\le\Bigl(1-\frac{ah'}2\Bigr)^{-d/2}f(x)^{1-ah'}\le e^{ah'd/2}f(x)^{1-ah'}\le f(x)+ah'e^{d/2},
+\end{equation}
+where the last step is the inequality of the weighted arithmetic and geometric means. Under $\pi$ integration by parts gives $\E e^{\frac a4|x|^2}\le2^{d/2}$, so $\E f(X_0)\le2^{d/2}e^{R^2/4}$. For the first $n_0$ steps we apply Jensen's inequality to the second bound in \eqref{eq:lyap}. The logarithm of $\E f$ is then multiplied by $1-a$ and increased by at most $\frac{ad}2$ in each step, so $\log\E f(X_{n_0})\le(1-a)^{n_0}(\frac d2+\frac{R^2}4)+\frac d2\le d+1$. Later the steps depend on the past, but the noise of each step does not. So the last bound in \eqref{eq:lyap} holds conditionally on the past, and
+\begin{equation}\label{eq:fmoment}
+\E f(X_j)\le e^{d+1}+n\,e^{d/2}\le e^{C(d+\ell)}\qquad\text{for }n_0\le j\le n.
+\end{equation}
+With $B^2=C_1\kappa(d+\ell)$ and $C_1$ large we get $\Prob(|X_j|>B)\le e^{-C_0\ell}$ for each such $j$, and $a^2\E|X_j|^4\le C(d+\ell)^2$, where $C_1$ and $C$ depend on $C_0$ and the last constant only polynomially. For the diffusion started at $x$ the generator satisfies
+\[(\Delta-\nabla V\cdot\nabla)f\le f\cdot\Bigl(\frac{ad}4-\frac{3a^2}{16}|x|^2\Bigr)\le\frac{ad}4e^{d/6},\]
+so $\E f(X_t)\le f(x)+\frac{adt}4e^{d/6}$.
+
+\paragraph{The density ratio.} Let $|x_0|\le B$. We claim that $p\le2q$ holds with probability at least $1-\delta$ under $p$, where $\delta=Ce^{-m/2}$. Let $P$ and $Q$ be the laws on $[0,\tau]$ of the diffusion and of the interpolation of ULA with frozen drift, both started at $x_0$. Let $\lfloor t\rfloor$ be the last multiple of $h$ before $t$ and $u_t=\nabla V(X_{\lfloor t\rfloor})-\nabla V(X_t)$. By Girsanov's theorem
+\[\frac{dP}{dQ}=\exp\Bigl(\frac1{\sqrt2}\int_0^\tau u_t\cdot dB_t+\frac14\int_0^\tau|u_t|^2dt\Bigr)\]
+with a Brownian motion $B$ under $P$. Given the values at the grid times, $\frac qp$ is the conditional expectation of $\frac{dQ}{dP}$ under $P$, so $(\frac pq)^m$ is at most the conditional expectation of $(\frac{dP}{dQ})^m$ by Jensen's inequality. The Cauchy--Schwarz inequality with the supermartingale $\exp(\sqrt2m\int u\cdot dB-m^2\int|u|^2dt)$ gives
+\begin{equation}\label{eq:girs}
+\E_p\Bigl(\frac pq\Bigr)^m\le\Bigl(\E_P\exp\Bigl(2m^2\int_0^\tau|u_t|^2dt\Bigr)\Bigr)^{1/2}\le\sup_{t\le\tau}\bigl(\E_Pe^{\theta|u_t|^2}\bigr)^{1/2},\quad\theta=2m^2\tau,
+\end{equation}
+where the second step is Jensen's inequality for the average over $t$. Let $z=X_{\lfloor t\rfloor}$ and let $b$ be the maximum of $|B_{\lfloor t\rfloor+r}-B_{\lfloor t\rfloor}|$ over $r\le h$. Since $h\le\frac12$ and $|\nabla V(X_r)|\le|z|+|X_r-z|$, we get $|u_t|\le|X_t-z|\le2h|z|+2\sqrt2\,b$, so $|u_t|^2\le8h^2|z|^2+16b^2$. The two terms are independent. By Doob's inequality for the submartingale $e^{8\theta|B_r|^2}$,
+\[\E e^{16\theta b^2}\le4\,(1-32\theta h)^{-d/2}\le4e^{32\theta hd}\le C,\]
+because $\theta hd\le\frac2{C_0}$. For the other term let $\eta=\frac{8\theta h^2}\rho=128m^2\tau\kappa h^2$. As $h\le\frac1{C_0m^2\tau d}$ and $\tau\ge\kappa$, we have $\eta\le\frac{128}{C_0^2m^2d^2}\le1$, and the moment bound for the diffusion gives
+\[\E e^{8\theta h^2|z|^2}=\E f(z)^\eta\le(\E f(z))^\eta\le e^{\eta(\rho B^2+C(d+\ell))}\le C,\]
+where we used $m\ge\ell$. So \eqref{eq:girs} is at most a constant, and Markov's inequality gives $\Prob_p(\frac pq>2)\le C2^{-m}\le\delta$.
+
+\paragraph{One round.} Let $|x_0|\le B$ and let $A=\E_q\min\{1,\frac p{2q}\}=\frac12\int\min\{p,2q\}$ be the probability of acceptance. By the last paragraph $\frac{1-\delta}2\le A\le\frac12$, so $A\ge\frac14$. Given acceptance the path has the density $\frac{\min\{p,2q\}}{2A}$, whose total variation distance to $p$ is at most $1-2A\le\delta$. So given $x_0$ and acceptance, the last state $x_{m_0}$ can be coupled with the diffusion at time $\tau$ such that they are equal with probability at least $1-\delta$. By synchronous coupling the diffusion at time $\tau$ has a distance of at most $e^{-a\tau}|x_0-Z_0|$ from a stationary diffusion $Z$ whose start $Z_0\sim\pi$ does not depend on the past. Hence there is a variable $\bar Z$ with the law $\pi$, also given the past up to the round and its acceptance, with
+\begin{equation}\label{eq:couple}
+|x_{m_0}-\bar Z|\le e^{-a\tau}|x_0-Z_0|\qquad\text{except with probability }\delta .
+\end{equation}
+
+\paragraph{Conclusion.} Without acceptance let $\bar Z\sim\pi$ be independent. Then $\bar Z$ has the law $\pi$ in all cases. Let $X^*$ be the state at the end of the accepted round, or $X_n$ if there is none. The bound in \eqref{eq:couple} holds for $X^*$ except on an event $G$ on which a round starts outside the ball of radius $B$, or no round accepts, or the coupling in the accepted round fails. So $\Prob(G)\le Ke^{-C_0\ell}+(\frac34)^K+\delta\le Ce^{-C_0\ell/5}$ for large $C_0$. The second moments in \eqref{eq:couple} are at most those on all rounds together, and with \eqref{eq:fmoment} and the same bounds for $\pi$ we get
+\[a\,\E|X^*-\bar Z|^2\le CKe^{-2a\tau}(d+\ell)+C\,\Prob(G)^{1/2}\bigl(a^2\E|X^*|^4+a^2\E|\bar Z|^4\bigr)^{1/2}.\]
+The fourth moment of $X^*$ is at most the sum of those at the ends of all rounds. As $a\tau=C_0\ell$, the right side is at most $C\,C_0^{C}(d+\ell)^2\ell\,e^{-C_0\ell/10}$, which is at most $\frac{\eps^2}4$ for a large absolute constant $C_0$, because $e^\ell\ge\max\{d,\frac1\eps,2\}$. Finally the steps after the acceptance move the state by at most $n\tilde h\max_j|X_j|$ plus a Gaussian sum, whose root mean square is at most $\frac\eps{2\sqrt a}$ if $\tilde h$ is small. The triangle inequality for $\W$ gives the claim. \qed
 
 \section{Proof of Lemma~\ref{lem:hess}}\label{app:hess}
 In the coordinates $(x,y)$ with $s=\sqrt a\,x$ the Hessian of $V_c$ is
